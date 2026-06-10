@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elena Espinosa Muñoz — Maceteros &amp; dibujos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="lang-es">
+
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot"  aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="logo">
+    <span class="mk" aria-hidden="true"></span>
+    <span class="full">Elena&nbsp;Espinosa&nbsp;Muñoz</span>
+    <span class="logo-tag">
+      <span class="es">(maceteros &amp; dibujos)</span>
+      <span class="en">(painted pots &amp; drawings)</span>
+    </span>
+  </div>
+  <nav>
+    <a href="#s1"><span class="es">Captación</span><span class="en">Uptake</span></a>
+    <a href="#about"><span class="es">Sobre&nbsp;Elena</span><span class="en">About</span></a>
+    <a href="#talk"><span class="es">Escríbeme</span><span class="en">Contact</span></a>
+  </nav>
+  <button class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma / switch language">
+    <b class="es-b on">ES</b><span aria-hidden="true">/</span><b class="en-b">EN</b>
+  </button>
+</header>
+
+<aside class="side-index" aria-hidden="true">
+  <a href="#s1"><span class="lab">01 — <span class="es">Rostro</span><span class="en">Face</span></span></a>
+  <a href="#s2"><span class="lab">02 — <span class="es">Perfiles</span><span class="en">Profiles</span></span></a>
+  <a href="#s3"><span class="lab">03 — <span class="es">Suculenta</span><span class="en">Succulent</span></span></a>
+  <a href="#s4"><span class="lab">04 — <span class="es">Bailarina</span><span class="en">Dancer</span></span></a>
+  <a href="#s5"><span class="lab">05 — <span class="es">Guernica</span><span class="en">Guernica</span></span></a>
+</aside>
+
+<!-- SVG filters -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="hot-iron" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0" result="lum"/>
+      <feComponentTransfer in="lum">
+        <feFuncR type="table" tableValues="0 0.5 0.86 1 1 1"/>
+        <feFuncG type="table" tableValues="0 0 0.25 0.62 0.92 1"/>
+        <feFuncB type="table" tableValues="0 0 0 0.1 0.5 1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<!-- Pinned image stage (fixed center, revealed by scroll) -->
+<div class="pin-stage" aria-hidden="true">
+  <div class="pin-img" data-i="0"><img src="images/macetero-rostro.jpg"    alt="Macetero pintado con un rostro de ojos cerrados"></div>
+  <div class="pin-img" data-i="1"><img src="images/dibujo-perfiles.jpg"    alt="Dibujo a lápiz de dos perfiles frente a frente"></div>
+  <div class="pin-img" data-i="2"><img src="images/macetero-suculenta.jpg" alt="Macetero pintado en verdes con borde rojo y una suculenta"></div>
+  <div class="pin-img" data-i="3"><img src="images/dibujo-bailarina.jpg"   alt="Dibujo a lápiz de una bailarina en punta"></div>
+  <div class="pin-img" data-i="4"><img src="images/dibujo-guernica.jpg"    alt="Estudio a lápiz del Guernica de Picasso"></div>
+  <div class="pin-caption" id="pin-caption"></div>
+</div>
+
+<button class="pin-expand" id="pinExpand" aria-label="Ver la obra en grande">
+  <span class="gl" aria-hidden="true">⤢</span>
+  <span class="es">Ampliar</span><span class="en">Enlarge</span>
+</button>
+
+<main class="scroll-stage">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">
+      <span class="es">Pintar es el otro<br>modo de <span class="hl">mirar<span class="tracer" aria-hidden="true"></span></span>.</span>
+      <span class="en">Painting is the other<br>way of <span class="hl">seeing<span class="tracer" aria-hidden="true"></span></span>.</span>
+    </h1>
+
+    <span class="hero-ast left"  aria-hidden="true">✳✳</span>
+    <span class="hero-ast right" aria-hidden="true">✳✳</span>
+
+    <div class="hero-cluster" aria-hidden="true">
+      <figure class="hcard left">  <img src="images/dibujo-perfiles.jpg"    alt=""></figure>
+      <figure class="hcard center"><img src="images/macetero-suculenta.jpg" alt=""></figure>
+      <figure class="hcard right"> <img src="images/dibujo-bailarina.jpg"   alt=""></figure>
+    </div>
+
+    <div class="hero-tagbox">
+      <b class="es">CINCO OBRAS</b><b class="en">FIVE WORKS</b>
+      <span class="es">Un pequeño archivo de maceteros pintados a mano y dibujos a lápiz, desde Málaga.</span>
+      <span class="en">A small archive of hand-painted terracotta pots and pencil drawings, from Málaga.</span>
+    </div>
+
+    <div class="hero-cursor"><span class="dot"></span><span class="es">Baja</span><span class="en">Scroll</span></div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Obra ampliada">
+    <div class="lb-scrim" data-lb-close></div>
+    <figure class="lb-figure" id="lbFigure"><img id="lbImg" alt=""></figure>
+    <div class="lb-caption"><span class="num" id="lbNum"></span><span id="lbTitle"></span></div>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <button class="lb-nav next" id="lbNext" aria-label="Siguiente">›</button>
+    <button class="lb-close"   id="lbClose" data-lb-close aria-label="Cerrar">✕</button>
+  </div>
+
+  <!-- OBRA 01 -->
+  <section class="panel" id="s1" data-i="0">
+    <div class="num">01 <span class="tag">/ <span class="es">SPECT</span><span class="en">SPECT</span></span></div>
+    <h2 class="title"><span class="es">El Rostro</span><span class="en">The Face</span></h2>
+    <div class="copy">
+      <span class="medium"><span class="es">Barro &amp; acrílico</span><span class="en">Terracotta &amp; acrylic</span></span>
+      <p class="es">Un rostro de ojos cerrados pintado alrededor de toda la maceta. Mitad en blanco, mitad en negro: según por dónde se mire, duerme o escucha.</p>
+      <p class="en">A face with closed eyes painted all the way around the pot. Half white, half black: depending where you stand, it sleeps or it listens.</p>
+    </div>
+  </section>
+
+  <!-- OBRA 02 -->
+  <section class="panel" id="s2" data-i="1">
+    <div class="num">02 <span class="tag">/ <span class="es">PET · coincidencia</span><span class="en">PET · coincidence</span></span></div>
+    <h2 class="title"><span class="es">Frente a Frente</span><span class="en">Face to Face</span></h2>
+    <div class="copy">
+      <span class="medium"><span class="es">Lápiz sobre papel · 2021</span><span class="en">Pencil on paper · 2021</span></span>
+      <p class="es">Dos perfiles a punto de encontrarse. Uno sale de la sombra, el otro del viento. A lápiz, jugando con lo que se define y lo que se deja indicado.</p>
+      <p class="en">Two profiles about to meet. One emerges from shadow, the other from the wind. In pencil, playing with what is defined and what is left as a hint.</p>
+    </div>
+  </section>
+
+  <!-- OBRA 03 -->
+  <section class="panel" id="s3" data-i="2">
+    <div class="num">03 <span class="tag">/ <span class="es">Captación</span><span class="en">Uptake</span></span></div>
+    <h2 class="title"><span class="es">Verde sobre Rojo</span><span class="en">Green over Red</span></h2>
+    <div class="copy">
+      <span class="medium"><span class="es">Barro, acrílico &amp; planta</span><span class="en">Terracotta, acrylic &amp; plant</span></span>
+      <p class="es">El barro pintado en verdes y amarillos, el borde de un rojo que no pide permiso, y dentro una suculenta de verdad. La maceta y la planta, a juego.</p>
+      <p class="en">Clay painted in greens and yellows, a rim of red that asks no permission, and a real succulent inside. Pot and plant, matched.</p>
+    </div>
+  </section>
+
+  <!-- OBRA 04 -->
+  <section class="panel" id="s4" data-i="3">
+    <div class="num">04 <span class="tag">/ <span class="es">Foco hipercaptante</span><span class="en">Hot focus</span></span></div>
+    <h2 class="title"><span class="es">En Punta</span><span class="en">On Point</span></h2>
+    <div class="copy">
+      <span class="medium"><span class="es">Lápiz sobre papel · Dic. 2020</span><span class="en">Pencil on paper · Dec. 2020</span></span>
+      <p class="es">Una bailarina suspendida en el aire, todo el peso del cuerpo sobre la punta de un pie. Dibujada en diciembre, cuando el movimiento escaseaba.</p>
+      <p class="en">A dancer suspended in the air, the whole body's weight on the tip of one foot. Drawn in December, when movement was in short supply.</p>
+    </div>
+  </section>
+
+  <!-- OBRA 05 -->
+  <section class="panel" id="s5" data-i="4">
+    <div class="num">05 <span class="tag">/ <span class="es">Reconstrucción</span><span class="en">Reconstruction</span></span></div>
+    <h2 class="title"><span class="es">Después de Picasso</span><span class="en">After Picasso</span></h2>
+    <div class="copy">
+      <span class="medium"><span class="es">Lápiz sobre papel · 2021</span><span class="en">Pencil on paper · 2021</span></span>
+      <p class="es">Un estudio del Guernica hecho a mano, figura a figura. Copiar a los maestros es otra forma de leerlos por dentro.</p>
+      <p class="en">A hand-drawn study of Guernica, figure by figure. Copying the masters is another way of reading them from the inside.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-eyebrow"><span class="es">Sobre la artista</span><span class="en">About the artist</span></div>
+    <h2 class="about-head"><span class="es">SOBRE<br>ELENA</span><span class="en">ABOUT<br>ELENA</span></h2>
+    <div class="about-bio">
+      <p class="es">Elena Espinosa Muñoz es médica especialista en medicina nuclear en Málaga. Pasa el día interpretando imágenes del cuerpo humano y dedica las horas libres a crear las suyas propias: pintando maceteros de barro y llenando cuadernos a lápiz.</p>
+      <p class="es">Esta página recoge una pequeña parte de ese segundo oficio.</p>
+      <p class="en">Elena Espinosa Muñoz is a nuclear medicine physician in Málaga. She spends her days interpreting images of the human body and her free hours making her own: painting terracotta pots and filling sketchbooks in pencil.</p>
+      <p class="en">This page gathers a small part of that second craft.</p>
+    </div>
+    <div class="about-tags">
+      <span>Málaga</span>
+      <span><span class="es">Medicina nuclear</span><span class="en">Nuclear medicine</span></span>
+      <span><span class="es">Pintura</span><span class="en">Painting</span></span>
+      <span><span class="es">Dibujo</span><span class="en">Drawing</span></span>
+      <span>2020 — 2026</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="outro" id="talk">
+    <div class="contact-hang" aria-hidden="true">
+      <div class="hang-fig" style="--w:clamp(120px,14vw,196px);   --sit:-48%; --tilt:184deg; --d:0ms;   --overlap:0px;">
+        <img src="images/contact-fig-1.avif" alt="">
+      </div>
+      <div class="hang-fig" style="--w:clamp(128px,15.5vw,214px); --sit:-53%; --tilt:176deg; --d:90ms;  --overlap:clamp(-30px,-2.2vw,-16px);">
+        <img src="images/contact-fig-2.avif" alt="">
+      </div>
+      <div class="hang-fig" style="--w:clamp(116px,13.5vw,184px); --sit:-44%; --tilt:188deg; --d:180ms; --overlap:clamp(-30px,-2.2vw,-16px);">
+        <img src="images/contact-fig-3.avif" alt="">
+      </div>
+      <div class="hang-fig" style="--w:clamp(124px,15vw,204px);   --sit:-50%; --tilt:169deg; --d:270ms; --overlap:clamp(-30px,-2.2vw,-16px);">
+        <img src="images/contact-fig-4.avif" alt="">
+      </div>
+    </div>
+
+    <div class="contact-eyebrow"><span class="es">¿Hablamos?</span><span class="en">Shall we talk?</span></div>
+
+    <div class="contact-grid">
+      <div class="contact-lead">
+        <p class="contact-big">
+          <span class="es">Cada pieza, pintada a mano, una sola vez. Si alguna te ha gustado, <a href="mailto:hola@elenaespinosa.art">escríbeme&nbsp;→</a></span>
+          <span class="en">Every piece, hand-painted, just once. If one caught your eye, <a href="mailto:hola@elenaespinosa.art">write&nbsp;me&nbsp;→</a></span>
+        </p>
+      </div>
+      <div class="contact-list">
+        <div class="item">
+          <span class="k"><span class="es">Correo</span><span class="en">Email</span></span>
+          <a class="v" href="mailto:hola@elenaespinosa.art">hola@elenaespinosa.art</a>
+        </div>
+        <div class="item">
+          <span class="k">Instagram</span>
+          <a class="v" href="https://www.instagram.com/elenaesmu/">@elenaesmu</a>
+        </div>
+        <div class="item">
+          <span class="k"><span class="es">Estudio</span><span class="en">Studio</span></span>
+          <span class="v">Málaga, España</span>
+        </div>
+        <div class="item">
+          <span class="k"><span class="es">Piezas</span><span class="en">Pieces</span></span>
+          <span class="v"><span class="es">Únicas, hechas a mano</span><span class="en">One of a kind, handmade</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-foot">
+      <span>Elena Espinosa Muñoz</span>
+      <span>Málaga · 2020—2026</span>
+    </div>
+  </section>
+
+</main>
+
+<script src="src/main.js"></script>
+</body>
+</html>
