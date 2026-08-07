@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/mammoth-style-design-system-85e763d2-b7de-4496-8571-81076eed7bc4/colors_and_type.css">
+<link rel="stylesheet" href="_ds/mammoth-style-design-system-85e763d2-b7de-4496-8571-81076eed7bc4/ui_kits/landing/styles.css">
+<script src="_ds/mammoth-style-design-system-85e763d2-b7de-4496-8571-81076eed7bc4/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;cursor:default}
+* {box-sizing:border-box}
+a{color:inherit}
+a:hover{opacity:.8}
+</style>
+</helmet>
+<div style="background:#dcdcdc;color:#1c1e1e;font-family:'Barlow',sans-serif" data-reveal-root="agentura">
+
+  <!-- NAV -->
+  <div style="position:fixed;top:20px;left:0;right:0;z-index:40;display:flex;justify-content:center;pointer-events:none">
+    <div style="pointer-events:auto;background:#1c1e1e;border-radius:100px;display:flex;align-items:center;overflow:hidden;transition:width .55s cubic-bezier(.16,1,.3,1),padding .55s cubic-bezier(.16,1,.3,1);width:{{ navWidth }};padding:{{ navPadding }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px">
+        <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:16px;color:#fff;letter-spacing:.02em;white-space:nowrap">M&amp;N</div>
+        <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:26px;white-space:nowrap;opacity:{{ navLinksOpacity }};transition:opacity .35s ease .1s">
+            <a href="#" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">Projects</a>
+            <a href="#" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">Services</a>
+            <a href="#" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">About</a>
+            <a href="#" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">Journal</a>
+            <a href="#" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">Contact</a>
+          </div>
+        </sc-if>
+        <button onclick="{{ toggleNav }}" aria-label="Toggle menu" style="flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0">
+          <span style="width:16px;height:1.5px;background:#F4F2ED;transition:transform .3s ease;transform:{{ navBarTopTransform }}"></span>
+          <span style="width:16px;height:1.5px;background:#F4F2ED;transition:transform .3s ease,opacity .3s ease;transform:{{ navBarBottomTransform }};opacity:{{ navBarBottomOpacity }}"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div style="position:relative;min-height:96vh;background:radial-gradient(circle at 50% 30%,#e9e9e9 0%,#9a9a9a 75%);overflow:hidden;display:flex;flex-direction:column">
+    <svg viewBox="0 0 800 800" style="position:absolute;top:52%;left:50%;width:1100px;height:1100px;transform:translate(-50%,-50%);color:#fff;opacity:.5;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="300" y="300" width="200" height="200" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 400 400)"></rect>
+      <rect x="200" y="200" width="400" height="400" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 400 400)"></rect>
+      <rect x="100" y="100" width="600" height="600" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 400 400)"></rect>
+      <circle cx="400" cy="400" r="150" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <circle cx="400" cy="400" r="300" fill="none" stroke="currentColor" stroke-width="1"></circle>
+    </svg>
+    <div style="position:relative;display:flex;justify-content:space-between;padding:36px clamp(1.5rem,4vw,3.5rem) 0;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(28,30,30,.7)">
+      <div>EVERY BRIEF IS<br>A BLANK CANVAS.</div>
+      <div style="text-align:right">WE FILL IT WITH SOMETHING<br>WORTH KEEPING.</div>
+    </div>
+    <div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;margin-top:10px">
+      <div style="position:relative;width:min(520px,68%);aspect-ratio:3/4;-webkit-mask-image:linear-gradient(to bottom, transparent, black 15%);mask-image:linear-gradient(to bottom, transparent, black 15%)">
+        <img src="https://picsum.photos/seed/mnb-hero/900/1200" alt="M&amp;N DESING hero portrait" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)">
+      </div>
+      <div style="position:absolute;font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2.8rem,8vw,6.5rem);letter-spacing:-.01em;color:#1c1e1e;mix-blend-mode:overlay;text-transform:uppercase">M&amp;N DESING</div>
+    </div>
+    <div style="position:relative;display:flex;justify-content:space-between;padding:0 clamp(1.5rem,4vw,3.5rem) 40px;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(28,30,30,.7)">
+      <div>WE DON'T MAKE ADS.<br>WE MAKE CULTURE.</div>
+      <div style="text-align:right">THEN WE PUT IT<br>IN FRONT OF THE WORLD.</div>
+    </div>
+  </div>
+
+  <!-- SELECTED WORK: stacked, varying widths -->
+  <div style="position:relative;background:#e2e0da;padding:clamp(2rem,4vw,3.5rem) clamp(1.5rem,4vw,3.5rem);overflow:hidden">
+    <svg viewBox="0 0 800 800" style="position:absolute;top:50%;left:50%;width:1200px;height:1200px;transform:translate(-50%,-50%);color:#1c1e1e;opacity:.2;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="400" r="150" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <circle cx="400" cy="400" r="300" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <circle cx="400" cy="400" r="380" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <rect x="230" y="230" width="340" height="340" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 400 400)"></rect>
+      <rect x="140" y="140" width="520" height="520" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 400 400)"></rect>
+    </svg>
+    <div style="position:relative;display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(28,30,30,.6);margin-bottom:36px">
+      <div>SELECTED WORKS</div>
+      <div style="text-align:right">WORK THAT SPEAKS<br>BEFORE YOU READ IT.</div>
+    </div>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:32px">
+      <sc-for list="{{ work }}" as="w" hint-placeholder-count="6">
+        <div style="position:relative;width:{{ w.width }};max-width:100%;display:flex;justify-content:center">
+          <svg viewBox="0 0 600 600" style="position:absolute;top:50%;left:50%;width:135%;height:135%;transform:translate(-50%,-50%);color:#1c1e1e;opacity:.22;pointer-events:none;z-index:0" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="300" r="180" fill="none" stroke="currentColor" stroke-width="1"></circle>
+            <circle cx="300" cy="300" r="260" fill="none" stroke="currentColor" stroke-width="1"></circle>
+            <rect x="150" y="150" width="300" height="300" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 300 300)"></rect>
+          </svg>
+          <a href="#" data-reveal style="position:relative;z-index:1;width:100%;aspect-ratio:{{ w.ratio }};overflow:hidden;display:block;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease">
+            <img data-work-img="1" src="{{ w.img }}" alt="{{ w.alt }}" style="position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;filter:grayscale(1);will-change:transform;transition:transform .5s ease" style-hover="transform:scale(1.03)">
+            <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border:1px solid rgba(255,255,255,.8);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s ease" style-hover="opacity:1"></div>
+          </a>
+        </div>
+      </sc-for>
+    </div>
+    <div style="position:relative;display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(28,30,30,.6);margin-top:36px">
+      <div>A COLLECTION<br>OF OBSESSIONS.</div>
+      <div style="text-align:right">IMAGE FIRST. CONCEPT ALWAYS.<br>NOTHING MADE WITHOUT REASON.</div>
+    </div>
+  </div>
+
+  <!-- SERVICES: full-bleed photo + translucent band -->
+  <sc-for list="{{ services }}" as="s" hint-placeholder-count="3">
+    <div data-reveal data-svc-section style="position:relative;min-height:104vh;display:flex;align-items:center;opacity:0;transition:opacity .8s ease;background:#dcdcdc;overflow:hidden">
+      <img data-svc-img="1" src="{{ s.img }}" alt="{{ s.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.5);transform-origin:center;will-change:transform;filter:grayscale(1) sepia({{ s.sepia }}) saturate(3) hue-rotate({{ s.hue }})">
+      <div style="position:relative;width:100%;background:rgba(238,236,231,.94);padding:clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+        <div>
+          <div style="font:400 12px/1 'IBM Plex Mono',monospace;color:rgba(28,30,30,.5);margin-bottom:10px">{{ s.num }}</div>
+          <div style="font:400 14px/1.4 'IBM Plex Mono',monospace;letter-spacing:.01em;text-transform:uppercase;color:#1c1e1e;max-width:340px">{{ s.desc }}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(28,30,30,.55);margin-bottom:10px">{{ s.tag }}</div>
+          <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.8rem,4.5vw,3.2rem);color:#1c1e1e;text-transform:lowercase">{{ s.title }}</div>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+
+  <!-- TESTIMONIALS -->
+  <div style="background:#1c1e1e;color:#F4F2ED;padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,4vw,3.5rem)">
+    <div style="display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(244,242,237,.6);margin-bottom:36px">
+      <div>OUR CLIENTS</div><div>WHAT THEY SAY</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:28px;margin-bottom:36px">
+      <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
+        <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease">
+          <div style="font:400 16px/1.5 'Barlow',sans-serif;margin-bottom:16px;color:rgba(244,242,237,.92)">{{ t.quote }}</div>
+          <div style="font:400 12px/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(244,242,237,.6)">{{ t.name }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:32px;justify-content:space-around;flex-wrap:wrap;opacity:.4">
+      <sc-for list="{{ clientLogos }}" as="c" hint-placeholder-count="5">
+        <div style="font:400 13px/1 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase">{{ c }}</div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- BLOG -->
+  <div style="background:#e2e0da;padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,4vw,3.5rem)">
+    <div style="display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(28,30,30,.6);margin-bottom:36px">
+      <div>JOURNAL</div><div>LATEST THINKING</div>
+    </div>
+    <div style="display:flex;gap:24px;overflow-x:auto">
+      <sc-for list="{{ blog }}" as="b" hint-placeholder-count="3">
+        <a href="#" data-reveal style="flex:0 0 300px;text-decoration:none;color:#1c1e1e;opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease">
+          <div style="aspect-ratio:4/5;overflow:hidden;margin-bottom:14px"><img src="{{ b.img }}" alt="{{ b.title }}" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"></div>
+          <div style="font:400 11px/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(28,30,30,.5);margin-bottom:8px">{{ b.tag }}</div>
+          <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:19px">{{ b.title }}</div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="background:#9a9a9a;color:#1c1e1e;padding:clamp(3rem,6vw,5rem) clamp(1.5rem,4vw,3.5rem);text-align:center">
+    <h2 style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2rem,5.5vw,4rem);margin:0 0 24px;text-transform:lowercase">let's make something<br>worth keeping.</h2>
+    <a href="#" style="display:inline-block;background:#1c1e1e;color:#F4F2ED;font:400 13px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:16px 30px;text-decoration:none;border-radius:100px" style-hover="background:#3a3a3a">Book a discovery call</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="position:relative;background:#1c1e1e;color:#F4F2ED;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,4vw,3.5rem);gap:clamp(1.5rem,3vw,2.5rem)">
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;position:absolute;top:clamp(1.5rem,3vw,2.5rem);left:0;right:0;padding:0 clamp(1.5rem,4vw,3.5rem)">
+      <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:18px;letter-spacing:.02em">M&amp;N</div>
+      <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+        <span style="width:16px;height:1.5px;background:#F4F2ED"></span>
+      </div>
+    </div>
+
+    <div style="position:absolute;top:14%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(244,242,237,.6);padding:0 clamp(1.5rem,4vw,3.5rem)">
+      <div style="text-align:left">WE DON'T MAKE ADS.<br>WE MAKE CULTURE.</div>
+      <div style="text-align:right">THEN WE PUT IT IN<br>FRONT OF THE WORLD.</div>
+    </div>
+
+    <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(4rem,17vw,12.5rem);text-transform:uppercase;line-height:.9;letter-spacing:-.01em">M&amp;N DESING</div>
+
+    <div style="display:flex;justify-content:center;gap:36px;flex-wrap:wrap">
+      <sc-for list="{{ footerLinks }}" as="fl" hint-placeholder-count="6">
+        <a href="#" style="position:relative;display:block;overflow:hidden;height:16px;text-decoration:none">
+          <div style="transition:transform .6s cubic-bezier(.65,0,.35,1)" style-hover="transform:translateY(-50%)">
+            <div style="font:400 12px/16px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:rgba(244,242,237,.65);white-space:nowrap">{{ fl }}</div>
+            <div style="font:400 12px/16px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#F4F2ED;white-space:nowrap">{{ fl }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:14px">
+      <sc-for list="{{ footerSocials }}" as="fs" hint-placeholder-count="3">
+        <a href="#" style="width:34px;height:34px;border:1px solid rgba(244,242,237,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s ease,border-color .25s ease" style-hover="background:#F4F2ED;border-color:#F4F2ED">
+          <span style="font:400 11px/1 'IBM Plex Mono',monospace;color:inherit">{{ fs }}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="position:absolute;top:88%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:flex-end;font:400 11px/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(244,242,237,.4);padding:0 clamp(1.5rem,4vw,3.5rem)">
+      <div style="text-align:left">© 2026 M&amp;N DESING.<br>ALL RIGHTS RESERVED.</div>
+      <div style="text-align:right">CRAFTED BY:<br>STUDIO M&amp;N</div>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { clicked: false, scrolled: false };
+  componentDidMount() {
+    this.onScroll = () => {
+      const scrolled = window.scrollY > 80;
+      if (scrolled !== this.state.scrolled) this.setState({ scrolled });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+
+    this.onServiceScroll = () => {
+      document.querySelectorAll('div[data-svc-section]').forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        const vh = window.innerHeight;
+        let progress = (vh - rect.top) / (vh * 0.65);
+        progress = Math.max(0, Math.min(1, progress));
+        const scale = 0.5 + 0.5 * progress;
+        const img = sec.querySelector('[data-svc-img]');
+        if (img) img.style.transform = `scale(${scale})`;
+      });
+    };
+    window.addEventListener('scroll', this.onServiceScroll, { passive: true });
+    this.onServiceScroll();
+
+    this.onWorkParallax = () => {
+      const vh = window.innerHeight;
+      document.querySelectorAll('img[data-work-img]').forEach((img) => {
+        const rect = img.parentElement.getBoundingClientRect();
+        let progress = (vh - rect.top) / (vh + rect.height);
+        progress = Math.max(0, Math.min(1, progress));
+        const maxShift = rect.height * 0.1;
+        const shift = maxShift * (0.5 - progress);
+        img.style.transform = `translateY(${shift}px)`;
+      });
+    };
+    window.addEventListener('scroll', this.onWorkParallax, { passive: true });
+    this.onWorkParallax();
+
+    this.observers = [];
+    const setup = () => {
+      const els = document.querySelectorAll('[data-reveal]');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = entry.target.style.transform.replace('translateY(24px)', 'translateY(0)').replace('translateY(20px)', 'translateY(0)');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      els.forEach((el) => io.observe(el));
+      this.observers.push(io);
+    };
+    setTimeout(setup, 60);
+  }
+  componentWillUnmount() {
+    (this.observers || []).forEach((io) => io.disconnect());
+    if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+    if (this.onServiceScroll) window.removeEventListener('scroll', this.onServiceScroll);
+    if (this.onWorkParallax) window.removeEventListener('scroll', this.onWorkParallax);
+  }
+  toggleNav() {
+    this.setState((s) => ({ clicked: !s.clicked }));
+  }
+  renderVals() {
+    const navOpen = this.state.clicked || this.state.scrolled;
+    const navWidth = navOpen ? 'min(640px,92vw)' : '128px';
+    const navPadding = navOpen ? '10px 14px 10px 24px' : '10px 12px 10px 22px';
+    const navBarTopTransform = navOpen ? 'translateY(2.5px) rotate(45deg)' : 'none';
+    const navBarBottomTransform = navOpen ? 'translateY(-2.5px) rotate(-45deg)' : 'none';
+    const navBarBottomOpacity = navOpen ? '1' : '1';
+    const navLinksOpacity = navOpen ? '1' : '0';
+    const workNames = ['NOVA', 'ECHO', 'ORBIT', 'LUMEN', 'ATLAS', 'VEIL'];
+    const widths = ['46%', '62%', '38%', '70%', '50%', '58%'];
+    const ratios = ['3/4', '16/10', '1/1', '16/9', '4/5', '3/4'];
+    const work = workNames.map((name, i) => ({
+      name, width: widths[i], ratio: ratios[i],
+      img: `https://picsum.photos/seed/mnb-work${i}/900/1100`,
+      alt: name + ' project'
+    }));
+    const clientLogos = ['STUDIO ONE', 'NORTHFIELD', 'VESTA', 'ORELLA', 'HALVERK'];
+    const services = [
+      { num: '01', tag: 'visual identity', title: 'branding', desc: 'THE MARK THAT STAYS LONG AFTER THE CAMPAIGN ENDS.', sepia: '0', hue: '0deg', img: 'https://picsum.photos/seed/mnb-svc0/1600/1200' },
+      { num: '02', tag: 'vision', title: 'creative direction', desc: "WE DON'T REACT TO TRENDS. WE DECIDE WHAT'S NEXT.", sepia: '1', hue: '-40deg', img: 'https://picsum.photos/seed/mnb-svc1/1600/1200' },
+      { num: '03', tag: 'form', title: 'editorial', desc: 'EVERY FRAME A DECISION. EVERY IMAGE A STATEMENT.', sepia: '1', hue: '180deg', img: 'https://picsum.photos/seed/mnb-svc2/1600/1200' }
+    ];
+    const testimonials = [
+      { name: 'Agatha Richards', quote: "They didn't present options. They presented a direction — and it was the right one." },
+      { name: 'Berta Brett', quote: 'The campaign ran six months ago. People still ask us about it.' },
+      { name: 'Mia Salvarez', quote: 'They showed us what we actually needed, not just what we asked for.' }
+    ];
+    const blogBase = [
+      { tag: 'BRANDING', title: 'The Mark That Stays' },
+      { tag: 'ART DIRECTION', title: 'Fashion Is Dead. Long Live Fashion' },
+      { tag: 'ART DIRECTION', title: 'Why Visual Silence Wins' }
+    ];
+    const blog = blogBase.map((b, i) => ({ ...b, img: `https://picsum.photos/seed/mnb-blog${i}/600/750` }));
+
+    const footerLinks = ['PROJECTS', 'SERVICES', 'ABOUT US', 'JOURNAL', 'CONTACT'];
+    const footerSocials = ['X', 'IG', 'IN'];
+    return {
+      work, services, testimonials, clientLogos, blog, footerLinks, footerSocials,
+      navOpen, navWidth, navPadding, navBarTopTransform, navBarBottomTransform, navBarBottomOpacity, navLinksOpacity,
+      toggleNav: () => this.toggleNav()
+    };
+  }
+}
+</script>
+</body>
+</html>

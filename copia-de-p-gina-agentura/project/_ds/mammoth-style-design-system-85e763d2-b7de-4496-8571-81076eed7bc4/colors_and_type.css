@@ -1,0 +1,175 @@
+/* ============================================================
+   MAMMOTH STYLE — Colors & Type
+   Bold Brutalist Editorial design system
+   Inspired by mammothmurals.com
+   ------------------------------------------------------------
+   Import this file + the Google Fonts link below to get the
+   full token set. Fonts are CDN (Google Fonts), no local files.
+
+   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+============================================================ */
+
+:root {
+  /* ── BASE COLORS ─────────────────────────────────────────────
+     IMPORTANT: accent (--c-yellow) and neutral (--c-cream) are the
+     Mammoth DEFAULTS, not fixed brand colors. Ask the client for
+     their accent + neutral per project and override these two vars.
+     The black ink (--c-black) and thick borders stay constant — that
+     is what makes the look brutalist regardless of accent.
+  ───────────────────────────────────────────────────────────── */
+  --c-yellow:      #FFE000;  /* DEFAULT accent — hero, navbar, action bg, CTA (override per project) */
+  --c-yellow-dark: #E6C800;  /* Yellow hover/pressed state */
+  --c-black:       #0D0D0D;  /* Text, borders, button fills */
+  --c-cream:       #F5F0E8;  /* Neutral section bg (work, faq, footer) */
+  --c-blue:        #3B7DDD;  /* Services section bg / secondary accent */
+  --c-red:         #E8271A;  /* Primary button hover wipe fill */
+  --c-white:       #FFFFFF;  /* Text on dark backgrounds */
+  --c-dark-bg:     #111111;  /* Off-black alt surface */
+
+  /* ── SEMANTIC COLOR ROLES ────────────────────────────── */
+  --bg-action:     var(--c-yellow); /* hero, about, CTA highlights */
+  --bg-neutral:    var(--c-cream);  /* work, testimonials, faq, footer */
+  --bg-invert:     var(--c-black);  /* CTA banner, marquee strip */
+  --bg-secondary:  var(--c-blue);   /* services */
+  --fg-1:          var(--c-black);  /* primary text */
+  --fg-on-dark:    var(--c-white);  /* text on black */
+  --fg-on-dark-accent: var(--c-yellow); /* accent text on black */
+  --border-color:  var(--c-black);
+
+  /* ── FONT FAMILIES ───────────────────────────────────── */
+  --font-display:   'Bebas Neue', 'Arial Black', sans-serif;     /* massive headings, wordmarks, logo */
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* subheads, nav, labels, CTA text */
+  --font-body:      'Barlow', system-ui, sans-serif;             /* body paragraphs, long copy */
+
+  /* ── TYPE SCALE (fluid) ──────────────────────────────── */
+  --t-hero:        clamp(3.5rem, 11.5vw, 180px);   /* @kind font */
+  --t-overflow:    clamp(160px, 49vw, 708px);      /* @kind font */
+  --t-wordmark:    clamp(80px, 49vw, 720px);       /* @kind font */
+  --t-footer-nav:  clamp(2.5rem, 5vw, 64px);       /* @kind font */
+  --t-display-md:  clamp(4rem, 12vw, 14rem);       /* @kind font */
+  --t-headline:    clamp(1.6rem, 3.3vw, 48px);     /* @kind font */
+  --t-lead:        clamp(1.2rem, 3.3vw, 48px);     /* @kind font */
+  --t-hero-sub:    clamp(1rem, 2.2vw, 32px);       /* @kind font */
+  --t-body:        clamp(0.85rem, 1.2vw, 1rem);    /* @kind font */
+  --t-label:       clamp(0.8rem, 1vw, 0.85rem);    /* @kind font */
+  --t-eyebrow:     0.75rem;                         /* @kind font */
+
+  /* ── LINE HEIGHTS ────────────────────────────────────── */
+  --lh-display:    0.82;   /* @kind font */
+  --lh-hero:       0.88; /* @kind font */
+  --lh-tight:      1.12;   /* @kind font */
+  --lh-body:       1.65;   /* @kind font */
+
+  /* ── LETTER SPACING ──────────────────────────────────── */
+  --ls-display:   -0.01em; /* @kind font */
+  --ls-label:      0.12em; /* @kind font */
+  --ls-eyebrow:    0.18em; /* @kind font */
+
+  /* ── BORDERS ─────────────────────────────────────────── */
+  --border:        2px solid var(--c-black);  /* default hairline / card divider */
+  --border-thick:  4px solid var(--c-black);  /* section separators */
+
+  /* ── SPACING ─────────────────────────────────────────── */
+  --space-section-v: clamp(2.5rem, 5vw, 5rem);  /* vertical section padding */
+  --space-section-h: clamp(1.5rem, 4vw, 4rem);  /* horizontal section padding */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* ── MOTION ──────────────────────────────────────────── */
+  --ease-snap:   cubic-bezier(0.25, 0.46, 0.45, 0.94); /* @kind other */
+  --t-invert:    0.18s ease;  /* @kind other */
+  --t-wipe:      0.3s var(--ease-snap);  /* @kind other */
+  --t-duotone:   0.4s;        /* @kind other */
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES
+   Apply directly, or use the CSS vars above.
+============================================================ */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: var(--t-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-display);
+  color: var(--c-black);
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+}
+
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--t-display-md);
+  line-height: 0.85;
+  letter-spacing: var(--ls-display);
+  hyphens: none;
+}
+
+.t-display--outline {
+  -webkit-text-stroke: 3px var(--c-black);
+  color: transparent;
+}
+
+.t-wordmark {
+  font-family: var(--font-display);
+  font-size: var(--t-wordmark);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  white-space: nowrap;
+  color: var(--c-black);
+}
+
+.t-headline {
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: var(--t-headline);
+  line-height: var(--lh-tight);
+  color: var(--c-black);
+  hyphens: none;
+}
+
+.t-lead {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: var(--t-lead);
+  line-height: 1.4;
+  color: var(--c-black);
+}
+
+.t-hero-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--t-hero-sub);
+  line-height: 1.35;
+  color: var(--c-black);
+  max-width: 22ch;
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  color: var(--c-black);
+}
+
+.t-label {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-black);
+}
+
+.t-eyebrow {
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: var(--t-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-black);
+}

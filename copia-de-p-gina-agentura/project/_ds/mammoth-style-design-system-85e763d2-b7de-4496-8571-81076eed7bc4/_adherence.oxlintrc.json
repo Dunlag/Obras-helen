@@ -1,0 +1,156 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "ui_kits/landing/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--bg-action",
+      "--bg-invert",
+      "--bg-neutral",
+      "--bg-secondary",
+      "--border",
+      "--border-color",
+      "--border-thick",
+      "--c-black",
+      "--c-blue",
+      "--c-cream",
+      "--c-dark-bg",
+      "--c-red",
+      "--c-white",
+      "--c-yellow",
+      "--c-yellow-dark",
+      "--ease-snap",
+      "--fg-1",
+      "--fg-on-dark",
+      "--fg-on-dark-accent",
+      "--font-body",
+      "--font-condensed",
+      "--font-display",
+      "--lh-body",
+      "--lh-display",
+      "--lh-hero",
+      "--lh-tight",
+      "--ls-display",
+      "--ls-eyebrow",
+      "--ls-label",
+      "--space-lg",
+      "--space-md",
+      "--space-section-h",
+      "--space-section-v",
+      "--space-sm",
+      "--space-xl",
+      "--space-xs",
+      "--t-body",
+      "--t-display-md",
+      "--t-duotone",
+      "--t-eyebrow",
+      "--t-footer-nav",
+      "--t-headline",
+      "--t-hero",
+      "--t-hero-sub",
+      "--t-invert",
+      "--t-label",
+      "--t-lead",
+      "--t-overflow",
+      "--t-wipe",
+      "--t-wordmark"
+    ],
+    "tokenKinds": {
+      "--c-yellow": "color",
+      "--c-yellow-dark": "color",
+      "--c-black": "color",
+      "--c-cream": "color",
+      "--c-blue": "color",
+      "--c-red": "color",
+      "--c-white": "color",
+      "--c-dark-bg": "color",
+      "--bg-action": "color",
+      "--bg-neutral": "color",
+      "--bg-invert": "color",
+      "--bg-secondary": "color",
+      "--fg-1": "color",
+      "--fg-on-dark": "color",
+      "--fg-on-dark-accent": "color",
+      "--border-color": "color",
+      "--font-display": "font",
+      "--font-condensed": "font",
+      "--font-body": "font",
+      "--t-hero": "font",
+      "--t-overflow": "font",
+      "--t-wordmark": "font",
+      "--t-footer-nav": "font",
+      "--t-display-md": "font",
+      "--t-headline": "font",
+      "--t-lead": "font",
+      "--t-hero-sub": "font",
+      "--t-body": "font",
+      "--t-label": "font",
+      "--t-eyebrow": "font",
+      "--lh-display": "font",
+      "--lh-hero": "font",
+      "--lh-tight": "font",
+      "--lh-body": "font",
+      "--ls-display": "font",
+      "--ls-label": "font",
+      "--ls-eyebrow": "font",
+      "--border": "color",
+      "--border-thick": "color",
+      "--space-section-v": "spacing",
+      "--space-section-h": "spacing",
+      "--space-xs": "spacing",
+      "--space-sm": "spacing",
+      "--space-md": "spacing",
+      "--space-lg": "spacing",
+      "--space-xl": "spacing",
+      "--ease-snap": "other",
+      "--t-invert": "other",
+      "--t-wipe": "other",
+      "--t-duotone": "other"
+    },
+    "fontFamilies": []
+  }
+}

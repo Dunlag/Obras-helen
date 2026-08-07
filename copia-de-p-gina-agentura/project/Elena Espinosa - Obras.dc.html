@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;cursor:default}
+* {box-sizing:border-box}
+a{color:inherit}
+a:hover{opacity:.8}
+</style>
+</helmet>
+<div style="background:#dcdcdc;color:#1c1e1e;font-family:'Barlow',sans-serif" data-reveal-root="elena">
+
+  <!-- NAV -->
+  <div style="position:fixed;top:20px;left:0;right:0;z-index:40;display:flex;justify-content:center;pointer-events:none">
+    <div style="pointer-events:auto;background:#1c1e1e;border-radius:100px;display:flex;align-items:center;overflow:hidden;transition:width .55s cubic-bezier(.16,1,.3,1),padding .55s cubic-bezier(.16,1,.3,1);width:{{ navWidth }};padding:{{ navPadding }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px">
+        <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:16px;color:#fff;letter-spacing:.02em;white-space:nowrap">EE</div>
+        <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:26px;white-space:nowrap;opacity:{{ navLinksOpacity }};transition:opacity .35s ease .1s">
+            <a href="#obras" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">{{ navLabels.obras }}</a>
+            <a href="#sobre" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">{{ navLabels.sobre }}</a>
+            <a href="#contacto" style="font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#F4F2ED;text-decoration:none">{{ navLabels.contacto }}</a>
+          </div>
+        </sc-if>
+        <button onclick="{{ toggleNav }}" aria-label="Toggle menu" style="flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0">
+          <span style="width:16px;height:1.5px;background:#F4F2ED;transition:transform .3s ease;transform:{{ navBarTopTransform }}"></span>
+          <span style="width:16px;height:1.5px;background:#F4F2ED;transition:transform .3s ease;transform:{{ navBarBottomTransform }}"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div style="position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column">
+    <sc-for list="{{ heroSlides }}" as="hs" hint-placeholder-count="5">
+      <img src="{{ hs.img }}" alt="{{ hs.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{ hs.opacity }};transition:opacity 1.4s ease">
+    </sc-for>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)"></div>
+    <div style="position:relative;z-index:2;display:flex;justify-content:space-between;padding:36px clamp(1.5rem,4vw,3.5rem) 0;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.85)">
+      <div><sc-if value="{{ isEs }}">CINCO OBRAS.</sc-if><sc-if value="{{ isEn }}">FIVE WORKS.</sc-if></div>
+      <div style="text-align:right"><sc-if value="{{ isEs }}">MANO, BARRO Y LÁPIZ.</sc-if><sc-if value="{{ isEn }}">HAND, CLAY AND PENCIL.</sc-if></div>
+    </div>
+    <div style="position:relative;z-index:2;flex:1"></div>
+    <div style="position:relative;z-index:2;padding:0 clamp(1.5rem,4vw,3.5rem) 56px">
+      <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(3rem,10vw,7.5rem);text-transform:uppercase;line-height:.9;letter-spacing:-.01em;color:#fff">ELENA ESPINOSA</div>
+      <div style="margin-top:14px;font:400 13px/1.5 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.75)">
+        <sc-if value="{{ isEs }}">MACETEROS &amp; DIBUJOS. DESDE MÁLAGA.</sc-if>
+        <sc-if value="{{ isEn }}">PAINTED POTS &amp; DRAWINGS. FROM MÁLAGA.</sc-if>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECTED WORKS -->
+  <div id="obras" style="position:relative;background:#e2e0da;padding:clamp(2rem,4vw,3.5rem) clamp(1.5rem,4vw,3.5rem);overflow:hidden">
+    <svg viewBox="0 0 800 800" style="position:absolute;top:50%;left:50%;width:1200px;height:1200px;transform:translate(-50%,-50%);color:#1c1e1e;opacity:.2;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="400" r="150" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <circle cx="400" cy="400" r="300" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <circle cx="400" cy="400" r="380" fill="none" stroke="currentColor" stroke-width="1"></circle>
+      <rect x="230" y="230" width="340" height="340" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 400 400)"></rect>
+      <rect x="140" y="140" width="520" height="520" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 400 400)"></rect>
+    </svg>
+    <div style="position:relative;display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(28,30,30,.6);margin-bottom:36px">
+      <div><sc-if value="{{ isEs }}">OBRAS SELECCIONADAS</sc-if><sc-if value="{{ isEn }}">SELECTED WORKS</sc-if></div>
+      <div style="text-align:right"><sc-if value="{{ isEs }}">CADA PIEZA, UNA SOLA VEZ.</sc-if><sc-if value="{{ isEn }}">EACH PIECE, JUST ONCE.</sc-if></div>
+    </div>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:32px">
+      <sc-for list="{{ work }}" as="w" hint-placeholder-count="5">
+        <div style="position:relative;width:{{ w.width }};max-width:100%;display:flex;justify-content:center">
+          <svg viewBox="0 0 600 600" style="position:absolute;top:50%;left:50%;width:135%;height:135%;transform:translate(-50%,-50%);color:#1c1e1e;opacity:.22;pointer-events:none;z-index:0" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="300" r="180" fill="none" stroke="currentColor" stroke-width="1"></circle>
+            <circle cx="300" cy="300" r="260" fill="none" stroke="currentColor" stroke-width="1"></circle>
+            <rect x="150" y="150" width="300" height="300" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(45 300 300)"></rect>
+          </svg>
+          <div onclick="{{ w.open }}" data-reveal style="cursor:zoom-in;position:relative;z-index:1;width:100%;aspect-ratio:{{ w.ratio }};overflow:hidden;display:block;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease">
+            <img data-work-img="1" src="{{ w.img }}" alt="{{ w.alt }}" style="position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform;transition:transform .5s ease" style-hover="transform:scale(1.03)">
+            <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border:1px solid rgba(255,255,255,.8);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s ease" style-hover="opacity:1"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:18px 20px;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
+              <div>
+                <div style="font:400 10px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;color:rgba(255,255,255,.7);margin-bottom:6px">{{ w.num }} — {{ w.medium }}</div>
+                <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(1.1rem,2.2vw,1.6rem);color:#fff;text-transform:lowercase">{{ w.title }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="position:relative;display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.02em;text-transform:uppercase;color:rgba(28,30,30,.6);margin-top:36px">
+      <div><sc-if value="{{ isEs }}">UN PEQUEÑO ARCHIVO.</sc-if><sc-if value="{{ isEn }}">A SMALL ARCHIVE.</sc-if></div>
+      <div style="text-align:right"><sc-if value="{{ isEs }}">PINTAR ES EL OTRO MODO DE MIRAR.</sc-if><sc-if value="{{ isEn }}">PAINTING IS THE OTHER WAY OF SEEING.</sc-if></div>
+    </div>
+  </div>
+
+  <!-- ABOUT: full-bleed photo + translucent band -->
+  <div id="sobre" data-reveal data-svc-section style="position:sticky;top:0;z-index:1;min-height:104vh;display:flex;align-items:center;opacity:0;transition:opacity .8s ease;background:#dcdcdc;overflow:hidden">
+    <img data-svc-img="1" src="https://dunlag.github.io/Obras-helen/images/contact-fig-2.avif" alt="Elena Espinosa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.5);transform-origin:center;will-change:transform;filter:grayscale(1)">
+    <div style="position:relative;width:100%;background:rgba(238,236,231,.94);padding:clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+      <div>
+        <sc-if value="{{ isEs }}"><div style="font:400 12px/1 'IBM Plex Mono',monospace;color:rgba(28,30,30,.5);margin-bottom:10px">SOBRE LA ARTISTA</div>
+        <div style="font:400 14px/1.4 'IBM Plex Mono',monospace;letter-spacing:.01em;text-transform:uppercase;color:#1c1e1e;max-width:380px">MÉDICA ESPECIALISTA EN MEDICINA NUCLEAR EN MÁLAGA. PASA EL DÍA INTERPRETANDO IMÁGENES DEL CUERPO HUMANO Y DEDICA LAS HORAS LIBRES A CREAR LAS SUYAS PROPIAS.</div></sc-if>
+        <sc-if value="{{ isEn }}"><div style="font:400 12px/1 'IBM Plex Mono',monospace;color:rgba(28,30,30,.5);margin-bottom:10px">ABOUT THE ARTIST</div>
+        <div style="font:400 14px/1.4 'IBM Plex Mono',monospace;letter-spacing:.01em;text-transform:uppercase;color:#1c1e1e;max-width:380px">A NUCLEAR MEDICINE SPECIALIST IN MÁLAGA. SHE SPENDS HER DAYS READING IMAGES OF THE HUMAN BODY, AND HER FREE HOURS MAKING IMAGES OF HER OWN.</div></sc-if>
+      </div>
+      <div style="text-align:right">
+        <sc-if value="{{ isEs }}"><div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.8rem);color:#1c1e1e;text-transform:lowercase">sobre elena</div></sc-if>
+        <sc-if value="{{ isEn }}"><div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.8rem);color:#1c1e1e;text-transform:lowercase">about elena</div></sc-if>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESO: full-bleed photo + translucent band -->
+  <div id="proceso" data-reveal data-svc-section style="position:sticky;top:0;z-index:2;min-height:104vh;display:flex;align-items:center;opacity:0;transition:opacity .8s ease;background:#dcdcdc;overflow:hidden">
+    <img data-svc-img="1" src="https://dunlag.github.io/Obras-helen/images/macetero-suculenta.jpg" alt="Proceso creativo de Elena Espinosa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.5);transform-origin:center;will-change:transform;filter:grayscale(1)">
+    <div style="position:relative;width:100%;background:rgba(238,236,231,.94);padding:clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+      <div>
+        <sc-if value="{{ isEs }}"><div style="font:400 12px/1 'IBM Plex Mono',monospace;color:rgba(28,30,30,.5);margin-bottom:10px">PROCESO</div>
+        <div style="font:400 14px/1.4 'IBM Plex Mono',monospace;letter-spacing:.01em;text-transform:uppercase;color:#1c1e1e;max-width:380px">TRABAJA CON BARRO, LÁPIZ Y ACRÍLICO, SIN BOCETOS PREVIOS. CADA PIEZA EMPIEZA POR UN GESTO O UNA MIRADA, Y SE VA CONSTRUYENDO POR CAPAS HASTA ENCONTRAR LA FORMA.</div></sc-if>
+        <sc-if value="{{ isEn }}"><div style="font:400 12px/1 'IBM Plex Mono',monospace;color:rgba(28,30,30,.5);margin-bottom:10px">PROCESS</div>
+        <div style="font:400 14px/1.4 'IBM Plex Mono',monospace;letter-spacing:.01em;text-transform:uppercase;color:#1c1e1e;max-width:380px">SHE WORKS WITH CLAY, PENCIL AND ACRYLIC, WITHOUT PRIOR SKETCHES. EACH PIECE STARTS FROM A GESTURE OR A GAZE, BUILT UP IN LAYERS UNTIL THE FORM APPEARS.</div></sc-if>
+      </div>
+      <div style="text-align:right">
+        <sc-if value="{{ isEs }}"><div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.8rem);color:#1c1e1e;text-transform:lowercase">cómo trabajo</div></sc-if>
+        <sc-if value="{{ isEn }}"><div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.8rem);color:#1c1e1e;text-transform:lowercase">how i work</div></sc-if>
+      </div>
+    </div>
+  </div>
+
+  <!-- POR QUÉ PINTO: full-bleed photo + translucent band -->
+  <div id="porque" data-reveal data-svc-section style="position:sticky;top:0;z-index:3;min-height:104vh;display:flex;align-items:center;opacity:0;transition:opacity .8s ease;background:#dcdcdc;overflow:hidden">
+    <img data-svc-img="1" src="https://dunlag.github.io/Obras-helen/images/dibujo-perfiles.jpg" alt="Por qué pinta Elena Espinosa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.5);transform-origin:center;will-change:transform;filter:grayscale(1)">
+    <div style="position:relative;width:100%;background:rgba(238,236,231,.94);padding:clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+      <div>
+        <sc-if value="{{ isEs }}"><div style="font:400 12px/1 'IBM Plex Mono',monospace;color:rgba(28,30,30,.5);margin-bottom:10px">POR QUÉ PINTO</div>
+        <div style="font:400 14px/1.4 'IBM Plex Mono',monospace;letter-spacing:.01em;text-transform:uppercase;color:#1c1e1e;max-width:380px">DE DÍA MIRA EL CUERPO POR DENTRO; DE NOCHE LO DIBUJA POR FUERA. PINTAR ES SU MANERA DE VOLVER A MIRAR LO QUE YA CONOCE, DESDE UN LUGAR SIN DIAGNÓSTICO.</div></sc-if>
+        <sc-if value="{{ isEn }}"><div style="font:400 12px/1 'IBM Plex Mono',monospace;color:rgba(28,30,30,.5);margin-bottom:10px">WHY I PAINT</div>
+        <div style="font:400 14px/1.4 'IBM Plex Mono',monospace;letter-spacing:.01em;text-transform:uppercase;color:#1c1e1e;max-width:380px">BY DAY SHE LOOKS INSIDE THE BODY; BY NIGHT SHE DRAWS IT FROM OUTSIDE. PAINTING IS HER WAY OF LOOKING AGAIN AT WHAT SHE ALREADY KNOWS, FROM A PLACE WITH NO DIAGNOSIS.</div></sc-if>
+      </div>
+      <div style="text-align:right">
+        <sc-if value="{{ isEs }}"><div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.8rem);color:#1c1e1e;text-transform:lowercase">por qué pinto</div></sc-if>
+        <sc-if value="{{ isEn }}"><div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.8rem);color:#1c1e1e;text-transform:lowercase">why i paint</div></sc-if>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDIUMS / TAGS STRIP -->
+  <div style="background:#1c1e1e;color:#F4F2ED;padding:clamp(2.5rem,5vw,4rem) clamp(1.5rem,4vw,3.5rem)">
+    <div style="display:flex;justify-content:center;font:400 12px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(244,242,237,.6);margin-bottom:36px">
+      <sc-if value="{{ isEs }}"><div>MATERIALES &amp; LUGAR</div></sc-if>
+      <sc-if value="{{ isEn }}"><div>MATERIALS &amp; PLACE</div></sc-if>
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <sc-for list="{{ tags }}" as="tg" hint-placeholder-count="5">
+        <div data-reveal style="opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;border:1px solid rgba(244,242,237,.3);border-radius:100px;padding:10px 22px;font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase">{{ tg }}</div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div id="contacto" style="position:sticky;top:0;z-index:4;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#9a9a9a;color:#1c1e1e;padding:clamp(3rem,6vw,5rem) clamp(1.5rem,4vw,3.5rem);text-align:center">
+    <h2 style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2rem,5.5vw,4rem);margin:0 0 24px;text-transform:lowercase"><sc-if value="{{ isEs }}">¿hablamos?</sc-if><sc-if value="{{ isEn }}">shall we talk?</sc-if></h2>
+    <a href="mailto:hola@elenaespinosa.art" style="display:inline-block;background:#1c1e1e;color:#F4F2ED;font:400 13px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:16px 30px;text-decoration:none;border-radius:100px" style-hover="background:#3a3a3a">hola@elenaespinosa.art</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="position:sticky;top:0;z-index:5;background:#1c1e1e;color:#F4F2ED;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,4vw,3.5rem);gap:clamp(1.5rem,3vw,2.5rem)">
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;position:absolute;top:clamp(1.5rem,3vw,2.5rem);left:0;right:0;padding:0 clamp(1.5rem,4vw,3.5rem)">
+      <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:18px;letter-spacing:.02em">EE</div>
+      <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+        <span style="width:16px;height:1.5px;background:#F4F2ED"></span>
+      </div>
+    </div>
+
+    <div style="position:absolute;top:14%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;font:400 12px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(244,242,237,.6);padding:0 clamp(1.5rem,4vw,3.5rem)">
+      <div style="text-align:left"><sc-if value="{{ isEs }}">MACETEROS &amp; DIBUJOS.</sc-if><sc-if value="{{ isEn }}">PAINTED POTS &amp; DRAWINGS.</sc-if></div>
+      <div style="text-align:right"><sc-if value="{{ isEs }}">DESDE MÁLAGA.</sc-if><sc-if value="{{ isEn }}">FROM MÁLAGA.</sc-if></div>
+    </div>
+
+    <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(3rem,14vw,10.5rem);text-transform:uppercase;line-height:.9;letter-spacing:-.01em">ELENA ESPINOSA</div>
+
+    <div style="display:flex;justify-content:center;gap:36px;flex-wrap:wrap">
+      <sc-for list="{{ footerLinks }}" as="fl" hint-placeholder-count="3">
+        <a href="{{ fl.href }}" style="position:relative;display:block;overflow:hidden;height:16px;text-decoration:none">
+          <div style="transition:transform .6s cubic-bezier(.65,0,.35,1)" style-hover="transform:translateY(-50%)">
+            <div style="font:400 12px/16px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:rgba(244,242,237,.65);white-space:nowrap">{{ fl.label }}</div>
+            <div style="font:400 12px/16px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#F4F2ED;white-space:nowrap">{{ fl.label }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:14px">
+      <sc-for list="{{ footerSocials }}" as="fs" hint-placeholder-count="2">
+        <a href="{{ fs.href }}" style="width:34px;height:34px;border:1px solid rgba(244,242,237,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s ease,border-color .25s ease" style-hover="background:#F4F2ED;border-color:#F4F2ED">
+          <span style="font:400 11px/1 'IBM Plex Mono',monospace;color:inherit">{{ fs.label }}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="position:absolute;top:88%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:flex-end;font:400 11px/1 'IBM Plex Mono',monospace;text-transform:uppercase;color:rgba(244,242,237,.4);padding:0 clamp(1.5rem,4vw,3.5rem)">
+      <div style="text-align:left"><sc-if value="{{ isEs }}">© 2026 ELENA ESPINOSA MUÑOZ.<br>MÁLAGA, ESPAÑA.</sc-if><sc-if value="{{ isEn }}">© 2026 ELENA ESPINOSA MUÑOZ.<br>MÁLAGA, SPAIN.</sc-if></div>
+      <div style="text-align:right"><sc-if value="{{ isEs }}">PIEZAS ÚNICAS,<br>HECHAS A MANO.</sc-if><sc-if value="{{ isEn }}">UNIQUE PIECES,<br>HANDMADE.</sc-if></div>
+    </div>
+  </div>
+
+  <!-- LANGUAGE TOGGLE -->
+  <div style="position:fixed;bottom:24px;right:24px;z-index:50;background:#1c1e1e;border-radius:100px;display:flex;padding:4px;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+    <button onclick="{{ setLangEs }}" style="border:none;cursor:pointer;padding:8px 16px;border-radius:100px;font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;background:{{ esBtnBg }};color:{{ esBtnColor }};transition:background .25s ease,color .25s ease">ES</button>
+    <button onclick="{{ setLangEn }}" style="border:none;cursor:pointer;padding:8px 16px;border-radius:100px;font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;background:{{ enBtnBg }};color:{{ enBtnColor }};transition:background .25s ease,color .25s ease">EN</button>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onclick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:100;background:rgba(20,20,20,{{ lightboxBg }});display:flex;align-items:center;justify-content:center;padding:5vw;transition:background .35s ease;cursor:zoom-out">
+      <div style="position:relative;max-width:min(1100px,92vw);max-height:88vh;transform:scale({{ lightboxScale }});opacity:{{ lightboxOpacity }};transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .35s ease">
+        <img src="{{ lightboxImg }}" alt="{{ lightboxTitle }}" style="display:block;max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.45)">
+        <div style="position:absolute;bottom:-34px;left:0;font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:#F4F2ED">{{ lightboxTitle }}</div>
+        <button onclick="{{ closeLightbox }}" aria-label="Cerrar" style="position:absolute;top:-40px;right:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(244,242,237,.5);background:rgba(0,0,0,.3);color:#F4F2ED;font:400 16px/1 'IBM Plex Mono',monospace;cursor:pointer">×</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { clicked: false, navOverride: null, scrolled: false, lightbox: null, lightboxAnimIn: false, lang: 'es', heroSlide: 0 };
+  componentDidMount() {
+    this.heroInterval = setInterval(() => {
+      this.setState((s) => ({ heroSlide: (s.heroSlide + 1) % 5 }));
+    }, 7000);
+    this.onScroll = () => {
+      const scrolled = window.scrollY > 80;
+      if (scrolled !== this.state.scrolled) {
+        this.setState({ scrolled, navOverride: scrolled ? this.state.navOverride : null });
+      }
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+
+    this.onServiceScroll = () => {
+      const vh = window.innerHeight;
+      document.querySelectorAll('div[data-svc-section]').forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        let progress = (vh - rect.top) / (vh * 0.65);
+        progress = Math.max(0, Math.min(1, progress));
+        const scale = 0.5 + 0.5 * progress;
+        const img = sec.querySelector('[data-svc-img]');
+        if (img) img.style.transform = `scale(${scale})`;
+      });
+    };
+    window.addEventListener('scroll', this.onServiceScroll, { passive: true });
+    this.onServiceScroll();
+
+    this.onWorkParallax = () => {
+      const vh = window.innerHeight;
+      document.querySelectorAll('img[data-work-img]').forEach((img) => {
+        const rect = img.parentElement.getBoundingClientRect();
+        let progress = (vh - rect.top) / (vh + rect.height);
+        progress = Math.max(0, Math.min(1, progress));
+        const maxShift = rect.height * 0.1;
+        const shift = maxShift * (0.5 - progress);
+        img.style.transform = `translateY(${shift}px)`;
+      });
+    };
+    window.addEventListener('scroll', this.onWorkParallax, { passive: true });
+    this.onWorkParallax();
+
+    this.onReveal = () => {
+      const vh = window.innerHeight;
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.92) {
+          el.style.opacity = '1';
+          el.style.transform = el.style.transform.replace('translateY(24px)', 'translateY(0)').replace('translateY(20px)', 'translateY(0)');
+        }
+      });
+    };
+    window.addEventListener('scroll', this.onReveal, { passive: true });
+    this.onReveal();
+  }
+  componentDidUpdate() {
+    if (this.onReveal) this.onReveal();
+  }
+  componentWillUnmount() {
+    if (this.heroInterval) clearInterval(this.heroInterval);
+    if (this.onReveal) window.removeEventListener('scroll', this.onReveal);
+    if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+    if (this.onServiceScroll) window.removeEventListener('scroll', this.onServiceScroll);
+    if (this.onWorkParallax) window.removeEventListener('scroll', this.onWorkParallax);
+  }
+  toggleNav() {
+    this.setState((s) => {
+      const currentOpen = s.navOverride !== null ? s.navOverride : (s.clicked || s.scrolled);
+      return { navOverride: !currentOpen, clicked: !currentOpen };
+    });
+  }
+  setLang(l) {
+    this.setState({ lang: l });
+  }
+  openLightbox(img, title) {
+    this.setState({ lightbox: { img, title }, lightboxAnimIn: false });
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ lightboxAnimIn: true })));
+  }
+  closeLightbox() {
+    this.setState({ lightboxAnimIn: false });
+    setTimeout(() => this.setState({ lightbox: null }), 350);
+  }
+  renderVals() {
+    const navOpen = this.state.navOverride !== null ? this.state.navOverride : (this.state.clicked || this.state.scrolled);
+    const navWidth = navOpen ? 'min(560px,92vw)' : '108px';
+    const navPadding = navOpen ? '10px 14px 10px 24px' : '10px 12px 10px 22px';
+    const navBarTopTransform = navOpen ? 'translateY(2.5px) rotate(45deg)' : 'none';
+    const navBarBottomTransform = navOpen ? 'translateY(-2.5px) rotate(-45deg)' : 'none';
+    const navLinksOpacity = navOpen ? '1' : '0';
+
+    const heroImgs = [
+      'https://dunlag.github.io/Obras-helen/images/macetero-rostro.jpg',
+      'https://dunlag.github.io/Obras-helen/images/dibujo-perfiles.jpg',
+      'https://dunlag.github.io/Obras-helen/images/macetero-suculenta.jpg',
+      'https://dunlag.github.io/Obras-helen/images/dibujo-bailarina.jpg',
+      'https://dunlag.github.io/Obras-helen/images/dibujo-guernica.jpg'
+    ];
+    const heroSlides = heroImgs.map((img, i) => ({ img, alt: 'Obra de Elena Espinosa', opacity: i === this.state.heroSlide ? 1 : 0 }));
+
+    const workData = [
+      { num: '01', medium: 'barro & acrílico', title: 'el rostro', img: 'https://dunlag.github.io/Obras-helen/images/macetero-rostro.jpg', alt: 'Macetero pintado con un rostro de ojos cerrados', width: '46%', ratio: '3/4' },
+      { num: '02', medium: 'lápiz sobre papel', title: 'frente a frente', img: 'https://dunlag.github.io/Obras-helen/images/dibujo-perfiles.jpg', alt: 'Dibujo a lápiz de dos perfiles frente a frente', width: '62%', ratio: '16/10' },
+      { num: '03', medium: 'barro, acrílico & planta', title: 'verde sobre rojo', img: 'https://dunlag.github.io/Obras-helen/images/macetero-suculenta.jpg', alt: 'Macetero con una suculenta', width: '38%', ratio: '1/1' },
+      { num: '04', medium: 'lápiz sobre papel', title: 'en punta', img: 'https://dunlag.github.io/Obras-helen/images/dibujo-bailarina.jpg', alt: 'Dibujo de una bailarina en punta', width: '68%', ratio: '16/9' },
+      { num: '05', medium: 'lápiz sobre papel', title: 'después de picasso', img: 'https://dunlag.github.io/Obras-helen/images/dibujo-guernica.jpg', alt: 'Estudio a lápiz del Guernica', width: '50%', ratio: '4/5' }
+    ].map((w) => ({ ...w, open: () => this.openLightbox(w.img, w.title) }));
+
+    const tags = ['MÁLAGA', 'MEDICINA NUCLEAR', 'PINTURA', 'DIBUJO', '2020 — 2026'];
+    const footerLinks = [
+      { label: 'OBRAS', href: '#obras' },
+      { label: 'SOBRE', href: '#sobre' },
+      { label: 'CONTACTO', href: '#contacto' }
+    ];
+    const footerSocials = [
+      { label: 'IG', href: 'https://www.instagram.com/elenaesmu/' },
+      { label: '@', href: 'mailto:hola@elenaespinosa.art' }
+    ];
+
+    const lightbox = this.state.lightbox;
+    const animIn = this.state.lightboxAnimIn;
+    const isEs = this.state.lang === 'es';
+    const isEn = this.state.lang === 'en';
+    const navLabels = isEs
+      ? { obras: 'Obras', sobre: 'Sobre', contacto: 'Contacto' }
+      : { obras: 'Works', sobre: 'About', contacto: 'Contact' };
+    return {
+      heroSlides,
+      work: workData, tags, footerLinks, footerSocials,
+      navOpen, navWidth, navPadding, navBarTopTransform, navBarBottomTransform, navLinksOpacity,
+      toggleNav: () => this.toggleNav(),
+      isEs, isEn, navLabels,
+      setLangEs: () => this.setLang('es'),
+      setLangEn: () => this.setLang('en'),
+      esBtnBg: isEs ? '#F4F2ED' : 'transparent',
+      esBtnColor: isEs ? '#1c1e1e' : 'rgba(244,242,237,.6)',
+      enBtnBg: isEn ? '#F4F2ED' : 'transparent',
+      enBtnColor: isEn ? '#1c1e1e' : 'rgba(244,242,237,.6)',
+      lightbox: !!lightbox,
+      lightboxImg: lightbox ? lightbox.img : '',
+      lightboxTitle: lightbox ? lightbox.title : '',
+      lightboxBg: animIn ? '.92' : '0',
+      lightboxScale: animIn ? '1' : '.85',
+      lightboxOpacity: animIn ? '1' : '0',
+      closeLightbox: () => this.closeLightbox()
+    };
+  }
+}
+</script>
+</body>
+</html>
