@@ -47,12 +47,13 @@ body.lang-en .es { display: none }
 body.lang-en .en { display: inline }
 
 /* ---------- REVEAL ON SCROLL ---------- */
-[data-reveal] {
+/* Solo oculto con JS activo (clase .js en <html>): sin JS el contenido es visible. */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity .7s ease, transform .7s ease;
 }
-[data-reveal].in-view { opacity: 1; transform: translateY(0) }
+.js [data-reveal].in-view { opacity: 1; transform: translateY(0) }
 
 /* ---------- NAV ---------- */
 .nav-wrap {
@@ -88,10 +89,10 @@ body.lang-en .en { display: inline }
 
 .nav-links {
   display: flex; align-items: center; gap: 26px; white-space: nowrap;
-  opacity: 0; transition: opacity .35s ease .1s;
+  opacity: 0; visibility: hidden; transition: opacity .35s ease .1s, visibility 0s linear .45s;
 }
 
-.nav-pill.is-open .nav-links { opacity: 1 }
+.nav-pill.is-open .nav-links { opacity: 1; visibility: visible; transition: opacity .35s ease .1s, visibility 0s }
 
 .nav-links a {
   font: 400 12px/1 var(--mono-font); letter-spacing: .06em; text-transform: uppercase;
@@ -510,5 +511,11 @@ body.lb-open { overflow: hidden }
     transition: none !important;
   }
 }
+
+.skip-link {
+  position: absolute; left: 8px; top: -100px; z-index: 1000;
+  background: var(--ink); color: var(--cream); padding: .6rem 1rem; text-decoration: none;
+}
+.skip-link:focus { top: 8px }
 
 :focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 3px }

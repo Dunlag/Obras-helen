@@ -5,12 +5,47 @@ const langToggle = document.getElementById('lang-toggle');
 const esBtn = langToggle.querySelector('.es-btn');
 const enBtn = langToggle.querySelector('.en-btn');
 
+const WORKS = [
+  { src: 'images/macetero-rostro_1920.webp',    es: 'el rostro',           en: 'the face' },
+  { src: 'images/dibujo-perfiles_1920.webp',    es: 'frente a frente',     en: 'face to face' },
+  { src: 'images/macetero-suculenta_1920.webp', es: 'verde sobre rojo',    en: 'green over red' },
+  { src: 'images/dibujo-bailarina_1920.webp',   es: 'en punta',            en: 'on point' },
+  { src: 'images/dibujo-guernica_1920.webp',    es: 'después de picasso', en: 'after picasso' },
+];
+
+const navToggle = document.getElementById('navToggle');
+const isEn = () => body.classList.contains('lang-en');
+
+// aria-label del toggle del menú: depende de idioma y de aria-expanded.
+function navLabel() {
+  const open = navToggle.getAttribute('aria-expanded') === 'true';
+  navToggle.setAttribute('aria-label', isEn() ? (open ? 'Close menu' : 'Open menu') : (open ? 'Cerrar menú' : 'Abrir menú'));
+}
+
+// Los aria-label fijos en español se leen del HTML (guardados en data-es) y se les añade el EN.
+function setLabels() {
+  const en = isEn();
+  const set = (el, enText) => {
+    if (!el) return;
+    el.dataset.es ??= el.getAttribute('aria-label');
+    el.setAttribute('aria-label', en ? enText : el.dataset.es);
+  };
+  document.querySelectorAll('.work-link').forEach((el, i) => set(el, 'View ' + (WORKS[i] || {}).en));
+  set(document.getElementById('lbClose'), 'Close');
+  set(document.getElementById('lbPrev'), 'Previous');
+  set(document.getElementById('lbNext'), 'Next');
+  navLabel();
+}
+
 function setLang(lang) {
   body.classList.toggle('lang-en', lang === 'en');
   esBtn.classList.toggle('on', lang === 'es');
   enBtn.classList.toggle('on', lang === 'en');
+  esBtn.setAttribute('aria-pressed', lang === 'es');
+  enBtn.setAttribute('aria-pressed', lang === 'en');
   try { localStorage.setItem('eem-lang', lang); } catch (e) {}
   document.documentElement.lang = lang;
+  setLabels();
 }
 
 esBtn.addEventListener('click', () => setLang('es'));
@@ -23,7 +58,7 @@ setLang(savedLang);
 // ---- Nav pill toggle --------------------------------------------------------
 (function nav() {
   const pill = document.getElementById('navPill');
-  const toggle = document.getElementById('navToggle');
+  const toggle = navToggle;
   let override = null; // null = follow scroll, true/false = user override
   let scrolled = false;
 
@@ -33,6 +68,8 @@ setLang(savedLang);
 
   function render() {
     pill.classList.toggle('is-open', isOpen());
+    toggle.setAttribute('aria-expanded', isOpen());
+    navLabel();
   }
 
   toggle.addEventListener('click', () => {
@@ -173,15 +210,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const triggers = Array.from(document.querySelectorAll('.work-link'));
   if (!lb || !triggers.length) return;
 
-  const WORKS = [
-    { src: 'images/macetero-rostro_1920.webp',    es: 'el rostro',           en: 'the face' },
-    { src: 'images/dibujo-perfiles_1920.webp',    es: 'frente a frente',     en: 'face to face' },
-    { src: 'images/macetero-suculenta_1920.webp', es: 'verde sobre rojo',    en: 'green over red' },
-    { src: 'images/dibujo-bailarina_1920.webp',   es: 'en punta',            en: 'on point' },
-    { src: 'images/dibujo-guernica_1920.webp',    es: 'después de picasso', en: 'after picasso' },
-  ];
-
   let current = -1;
+  let lastFocus = null;
 
   function fill(i) {
     const w = WORKS[i];
@@ -197,6 +227,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   function open(i) {
     current = i;
     fill(i);
+    lastFocus = document.activeElement;
+    Array.from(body.children).forEach((el) => { if (el !== lb && el.tagName !== 'SCRIPT') el.inert = true; });
     lb.classList.add('open');
     body.classList.add('lb-open');
     requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add('shown')));
@@ -209,6 +241,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   }
 
   function close() {
+    Array.from(body.children).forEach((el) => { el.inert = false; });
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
     lb.classList.remove('shown');
     body.classList.remove('lb-open');
     setTimeout(() => { lb.classList.remove('open'); current = -1; }, 350);
@@ -221,7 +255,14 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
   document.addEventListener('keydown', (e) => {
     if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const btns = Array.from(lb.querySelectorAll('button'));
+      const first = btns[0], last = btns[btns.length - 1];
+      if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    else if (e.key === 'Escape') close();
     else if (e.key === 'ArrowLeft') swap((current - 1 + WORKS.length) % WORKS.length);
     else if (e.key === 'ArrowRight') swap((current + 1) % WORKS.length);
   });
