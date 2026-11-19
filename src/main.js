@@ -53,16 +53,35 @@ setLang(savedLang);
 })();
 
 // ---- Hero slideshow ---------------------------------------------------------
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 (function heroSlideshow() {
   const slides = Array.from(document.querySelectorAll('.hero-slide'));
   if (!slides.length) return;
   let idx = 0;
   slides[0].classList.add('active');
-  setInterval(() => {
-    slides[idx].classList.remove('active');
-    idx = (idx + 1) % slides.length;
-    slides[idx].classList.add('active');
-  }, 7000);
+  if (reduceMotion) return;
+
+  let timer = null;
+  let heroVisible = true;
+  // Sin timer en segundo plano ni fuera de pantalla: no gasta CPU ni acumula saltos al volver.
+  function sync() {
+    const run = heroVisible && !document.hidden;
+    if (run && timer === null) {
+      timer = setInterval(() => {
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
+      }, 7000);
+    } else if (!run && timer !== null) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); })
+    .observe(slides[0].parentElement);
+  document.addEventListener('visibilitychange', sync);
+  sync();
 })();
 
 // ---- Reveal on scroll ---------------------------------------------------------
@@ -80,48 +99,68 @@ setLang(savedLang);
   targets.forEach((t) => io.observe(t));
 })();
 
-// ---- Work image parallax -----------------------------------------------------
-(function workParallax() {
-  const imgs = Array.from(document.querySelectorAll('.work-img'));
-  if (!imgs.length) return;
+// ---- Scroll effects: work-image parallax + info-band image scale ---------------
+(function scrollFx() {
+  const works = Array.from(document.querySelectorAll('.work-img'))
+    .map((img) => ({ img, box: img.parentElement }));
+  const svcs = Array.from(document.querySelectorAll('.svc-section'))
+    .map((sec) => ({ svc: true, box: sec, img: sec.querySelector('.svc-img') }))
+    .filter((s) => s.img);
 
-  function update() {
-    const vh = window.innerHeight;
-    imgs.forEach((img) => {
-      const rect = img.parentElement.getBoundingClientRect();
-      let progress = (vh - rect.top) / (vh + rect.height);
-      progress = Math.max(0, Math.min(1, progress));
-      const maxShift = rect.height * 0.1;
-      const shift = maxShift * (0.5 - progress);
-      img.style.transform = `translateY(${shift}px)`;
-    });
+  // La CSS deja .svc-img en scale(.5); con reduced-motion se fija a none y no hay efectos.
+  if (reduceMotion) {
+    svcs.forEach((s) => { s.img.style.transform = 'none'; });
+    return;
   }
 
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();
+  const items = [...works, ...svcs];
+  if (!items.length) return;
 
-// ---- Sticky info-band image scale --------------------------------------------
-(function svcScale() {
-  const sections = Array.from(document.querySelectorAll('.svc-section'));
-  if (!sections.length) return;
+  const byBox = new Map(items.map((it) => [it.box, it]));
+  const visible = new Set();
+  const dirty = new Set(); // los que acaban de salir necesitan un último cálculo (scroll rápido)
+  let ticking = false;
 
   function update() {
+    ticking = false;
     const vh = window.innerHeight;
-    sections.forEach((sec) => {
-      const rect = sec.getBoundingClientRect();
-      let progress = (vh - rect.top) / (vh * 0.65);
-      progress = Math.max(0, Math.min(1, progress));
-      const scale = 0.5 + 0.5 * progress;
-      const img = sec.querySelector('.svc-img');
-      if (img) img.style.transform = `scale(${scale})`;
+    const todo = new Set([...visible, ...dirty]);
+    dirty.clear();
+    // Todas las lecturas primero, luego las escrituras: evita layout thrashing.
+    const writes = [];
+    todo.forEach((it) => {
+      const rect = it.box.getBoundingClientRect();
+      let value;
+      if (it.svc) {
+        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.65)));
+        value = `scale(${0.5 + 0.5 * progress})`;
+      } else {
+        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        value = `translateY(${rect.height * 0.1 * (0.5 - progress)}px)`;
+      }
+      writes.push([it.img, value]);
     });
+    writes.forEach(([img, value]) => { img.style.transform = value; });
   }
 
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const it = byBox.get(e.target);
+      if (e.isIntersecting) visible.add(it); else visible.delete(it);
+      dirty.add(it);
+    });
+    schedule();
+  }, { rootMargin: '100px 0px' });
+  items.forEach((it) => io.observe(it.box));
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
 })();
 
 // ---- Lightbox -----------------------------------------------------------------
@@ -148,6 +187,8 @@ setLang(savedLang);
     const w = WORKS[i];
     const lang = body.classList.contains('lang-en') ? 'en' : 'es';
     lbImg.src = w.src;
+    // Precarga vecinas para que prev/next no esperen a la red.
+    [i - 1, i + 1].forEach((n) => { new Image().src = WORKS[(n + WORKS.length) % WORKS.length].src; });
     lbImg.alt = w[lang];
     lbTitle.textContent = w[lang];
     lbNum.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(WORKS.length).padStart(2, '0');
