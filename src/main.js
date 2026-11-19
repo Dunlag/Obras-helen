@@ -135,11 +135,11 @@ setLang(savedLang);
   if (!lb || !triggers.length) return;
 
   const WORKS = [
-    { src: 'images/macetero-rostro.jpg',    es: 'el rostro',           en: 'the face' },
-    { src: 'images/dibujo-perfiles.jpg',    es: 'frente a frente',     en: 'face to face' },
-    { src: 'images/macetero-suculenta.jpg', es: 'verde sobre rojo',    en: 'green over red' },
-    { src: 'images/dibujo-bailarina.jpg',   es: 'en punta',            en: 'on point' },
-    { src: 'images/dibujo-guernica.jpg',    es: 'después de picasso', en: 'after picasso' },
+    { src: 'images/macetero-rostro_1920.webp',    es: 'el rostro',           en: 'the face' },
+    { src: 'images/dibujo-perfiles_1920.webp',    es: 'frente a frente',     en: 'face to face' },
+    { src: 'images/macetero-suculenta_1920.webp', es: 'verde sobre rojo',    en: 'green over red' },
+    { src: 'images/dibujo-bailarina_1920.webp',   es: 'en punta',            en: 'on point' },
+    { src: 'images/dibujo-guernica_1920.webp',    es: 'después de picasso', en: 'after picasso' },
   ];
 
   let current = -1;
