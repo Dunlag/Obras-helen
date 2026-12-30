@@ -462,6 +462,15 @@ body.lb-open { overflow: hidden }
 
 .lb-caption .num { color: var(--accent) }
 
+.lb-desc { display: none }
+.lb-figure.has-desc { display: flex; flex-direction: column; align-items: center }
+.has-desc img { max-height: 66vh }
+.has-desc .lb-caption { position: static; margin-top: 14px }
+.has-desc .lb-desc {
+  display: block; margin: 10px 0 0; max-width: 60ch; max-height: 14vh; overflow: auto;
+  font: 400 13px/1.5 var(--mono-font); text-align: center; color: var(--cream);
+}
+
 .lb-close {
   position: absolute; top: -40px; right: 0;
   width: 32px; height: 32px; border-radius: 50%;
@@ -504,6 +513,8 @@ body.lb-open { overflow: hidden }
   .lb-nav { width: 40px; height: 40px }
   .lb-nav.prev { left: 10px }
   .lb-nav.next { right: 10px }
+  .has-desc img { max-height: 56vh }
+  .has-desc .lb-desc { max-height: 22vh }
 }
 
 @media (prefers-reduced-motion: reduce) {

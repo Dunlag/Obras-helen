@@ -9,6 +9,8 @@ Web de una sola página de Elena Espinosa: maceteros y dibujos.
 - `images/` — imágenes en WebP (1920 y 1000 px)
 - `fonts/` — fuentes autoalojadas
 - `favicon.svg`
+- `scripts/` — publicación automática
+- `skills/` — instrucciones para agentes
 - `copia-de-p-gina-agentura/` — diseño original de referencia (sin los PNG pesados de `uploads/`)
 
 ## Verla en local
@@ -19,13 +21,8 @@ python3 -m http.server 8080
 
 Abre http://localhost:8080
 
-## Regenerar imágenes
+## Publicar obras
 
-Con el CLI `conversor-imagen`, sin `--metadatos`, dos pasadas:
+Deja la foto en `~/Obras-nuevas/`: se publica sola cada lunes. Todo el detalle está en [INSTRUCCIONES.md](INSTRUCCIONES.md).
 
-```sh
-conversor-imagen procesar <originales> --formato webp --caja 1920x1920 --sufijo _1920 --carpeta images
-conversor-imagen procesar <originales> --formato webp --caja 1000x1000 --sufijo _1000 --carpeta images
-```
-
-Los originales viven fuera del repo, en `../Obras-helen-originales`.
+Las imágenes de las cinco primeras obras tienen sus originales fuera del repo; el script genera las nuevas con `magick`.

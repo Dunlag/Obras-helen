@@ -3,3 +3,4 @@ node_modules/
 dist/
 copia-de-p-gina-agentura/project/uploads/
 *.log
+__pycache__/

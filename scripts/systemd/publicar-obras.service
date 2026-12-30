@@ -1,0 +1,7 @@
+[Unit]
+Description=Publica las obras nuevas de ~/Obras-nuevas
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/Projects/Obras-helen/scripts/publicar.py
+TimeoutStartSec=1h

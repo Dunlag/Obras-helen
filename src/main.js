@@ -5,13 +5,14 @@ const langToggle = document.getElementById('lang-toggle');
 const esBtn = langToggle.querySelector('.es-btn');
 const enBtn = langToggle.querySelector('.en-btn');
 
-const WORKS = [
-  { src: 'images/macetero-rostro_1920.webp',    es: 'el rostro',           en: 'the face' },
-  { src: 'images/dibujo-perfiles_1920.webp',    es: 'frente a frente',     en: 'face to face' },
-  { src: 'images/macetero-suculenta_1920.webp', es: 'verde sobre rojo',    en: 'green over red' },
-  { src: 'images/dibujo-bailarina_1920.webp',   es: 'en punta',            en: 'on point' },
-  { src: 'images/dibujo-guernica_1920.webp',    es: 'después de picasso', en: 'after picasso' },
-];
+// Cada obra vive solo en index.html; scripts/publicar.py añade tarjetas allí.
+const WORKS = Array.from(document.querySelectorAll('.work-link'), (el) => ({
+  src: el.querySelector('img').getAttribute('src'),
+  es: el.querySelector('.title .es').textContent,
+  en: el.querySelector('.title .en').textContent,
+  descEs: el.dataset.descEs || '',
+  descEn: el.dataset.descEn || '',
+}));
 
 const navToggle = document.getElementById('navToggle');
 const isEn = () => body.classList.contains('lang-en');
@@ -30,7 +31,7 @@ function setLabels() {
     el.dataset.es ??= el.getAttribute('aria-label');
     el.setAttribute('aria-label', en ? enText : el.dataset.es);
   };
-  document.querySelectorAll('.work-link').forEach((el, i) => set(el, 'View ' + (WORKS[i] || {}).en));
+  document.querySelectorAll('.work-link').forEach((el, i) => set(el, 'View ' + WORKS[i].en));
   set(document.getElementById('lbClose'), 'Close');
   set(document.getElementById('lbPrev'), 'Previous');
   set(document.getElementById('lbNext'), 'Next');
@@ -207,6 +208,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const lbImg = document.getElementById('lbImg');
   const lbNum = document.getElementById('lbNum');
   const lbTitle = document.getElementById('lbTitle');
+  const lbDesc = document.getElementById('lbDesc');
   const triggers = Array.from(document.querySelectorAll('.work-link'));
   if (!lb || !triggers.length) return;
 
@@ -221,6 +223,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     [i - 1, i + 1].forEach((n) => { new Image().src = WORKS[(n + WORKS.length) % WORKS.length].src; });
     lbImg.alt = w[lang];
     lbTitle.textContent = w[lang];
+    lbDesc.textContent = lang === 'en' ? w.descEn : w.descEs;
+    figure.classList.toggle('has-desc', lbDesc.textContent !== '');
     lbNum.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(WORKS.length).padStart(2, '0');
   }
 
