@@ -11,7 +11,9 @@
   --pad-x: clamp(1.5rem, 4vw, 3.5rem);
   --title-font: "Archivo", sans-serif;
   --mono-font: "IBM Plex Mono", monospace;
+  --vh: 1vh; /* alto de ventana; dvh sigue a la barra del navegador móvil */
 }
+@supports (height: 1dvh) { :root { --vh: 1dvh } }
 
 * { box-sizing: border-box }
 
@@ -193,17 +195,15 @@ body.lang-en .en { display: inline }
 
 .work-link {
   cursor: zoom-in; position: relative; z-index: 1;
-  width: 100%; aspect-ratio: var(--ratio);
+  width: min(100%, calc(100 * var(--vh) * var(--ratio))); aspect-ratio: var(--ratio);
   overflow: hidden; display: block;
   border: none; padding: 0; margin: 0; background: none; text-align: left;
 }
 
 .work-img {
-  position: absolute; left: 0; top: -15%;
-  width: 100%; height: 130%; object-fit: cover;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: contain; /* --ratio = proporción de la foto: se ve entera */
 }
-
-.work-link:hover .work-img { transform: scale(1.03) }
 
 .work-dot {
   position: absolute; top: 50%; left: 50%; width: 14px; height: 14px;
@@ -423,7 +423,9 @@ body.lang-en .en { display: inline }
 .lightbox {
   position: fixed; inset: 0; z-index: 2000;
   display: none; align-items: center; justify-content: center;
-  padding: 5vw;
+  --pad: 56px; /* hueco arriba para el botón × y abajo para el pie */
+  --desc: calc(14 * var(--vh)); /* alto máximo de la descripción */
+  padding: var(--pad) 5vw;
 }
 
 .lightbox.open { display: flex }
@@ -440,7 +442,7 @@ body.lb-open { overflow: hidden }
 
 .lb-figure {
   position: relative; margin: 0;
-  max-width: min(1100px, 92vw); max-height: 88vh;
+  max-width: min(1100px, 92vw);
   transform: scale(.85); opacity: 0;
   transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .35s ease;
 }
@@ -448,7 +450,7 @@ body.lb-open { overflow: hidden }
 .lightbox.shown .lb-figure { transform: scale(1); opacity: 1 }
 
 .lb-figure img {
-  display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto;
+  display: block; max-width: 100%; max-height: calc(100 * var(--vh) - 2 * var(--pad)); width: auto; height: auto;
   object-fit: contain;
   box-shadow: 0 30px 80px rgba(0,0,0,.45);
 }
@@ -464,10 +466,10 @@ body.lb-open { overflow: hidden }
 
 .lb-desc { display: none }
 .lb-figure.has-desc { display: flex; flex-direction: column; align-items: center }
-.has-desc img { max-height: 66vh }
+.has-desc img { max-height: calc(100 * var(--vh) - 2 * var(--pad) - 36px - var(--desc)) }
 .has-desc .lb-caption { position: static; margin-top: 14px }
 .has-desc .lb-desc {
-  display: block; margin: 10px 0 0; max-width: 60ch; max-height: 14vh; overflow: auto;
+  display: block; margin: 10px 0 0; max-width: 60ch; max-height: var(--desc); overflow: auto;
   font: 400 13px/1.5 var(--mono-font); text-align: center; color: var(--cream);
 }
 
@@ -513,8 +515,11 @@ body.lb-open { overflow: hidden }
   .lb-nav { width: 40px; height: 40px }
   .lb-nav.prev { left: 10px }
   .lb-nav.next { right: 10px }
-  .has-desc img { max-height: 56vh }
-  .has-desc .lb-desc { max-height: 22vh }
+  .lightbox { --desc: calc(22 * var(--vh)) }
+}
+
+@media (max-height: 500px) {
+  .lightbox { --pad: 44px; --desc: 40px }
 }
 
 @media (prefers-reduced-motion: reduce) {

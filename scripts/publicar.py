@@ -113,7 +113,7 @@ def add_card(page, text, stem, size, small_width):
     t = {k: html.escape(v) for k, v in text.items()}
     n = page.count('<div class="work" ')
     w, h = size
-    ratio = min(max(w / h, 0.75), 1.6)
+    ratio = w / h  # proporción real de la foto: la tarjeta la muestra entera, sin recorte
     card = f'''    <div class="work" style="--w:{WIDTHS[n % len(WIDTHS)]}" data-reveal>
       <button type="button" class="work-link" style="--ratio:{ratio:.3f}" data-work="{n}" data-desc-es="{t['descripcion_es']}" data-desc-en="{t['descripcion_en']}" aria-label="Ver {t['titulo_es']}">
         <img class="work-img" src="{stem}_1920.webp" srcset="{stem}_1000.webp {small_width}w, {stem}_1920.webp {w}w" sizes="(max-width: 820px) 100vw, 68vw" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{t['alt']}">
@@ -258,7 +258,7 @@ def self_test():
     out = add_card(page, text, "images/obra-abc", (1920, 1080), 1000)
     assert "<b>" not in out and "&quot;&lt;b&gt;" in out
     assert out.count('<div class="work" ') == 2 and ">02 — " in out
-    assert "--ratio:1.600" in out and out.endswith(MARKER + "\n")
+    assert "--ratio:1.778" in out and out.endswith(MARKER + "\n")
     for bad in (None, {}, {**text, "titulo_es": " "}, {**text, "alt": "x" * 500}):
         try:
             validate(bad)

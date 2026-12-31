@@ -137,10 +137,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   targets.forEach((t) => io.observe(t));
 })();
 
-// ---- Scroll effects: work-image parallax + info-band image scale ---------------
+// ---- Scroll effects: info-band image scale ---------------
 (function scrollFx() {
-  const works = Array.from(document.querySelectorAll('.work-img'))
-    .map((img) => ({ img, box: img.parentElement }));
   const svcs = Array.from(document.querySelectorAll('.svc-section'))
     .map((sec) => ({ svc: true, box: sec, img: sec.querySelector('.svc-img') }))
     .filter((s) => s.img);
@@ -151,7 +149,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     return;
   }
 
-  const items = [...works, ...svcs];
+  const items = svcs;
   if (!items.length) return;
 
   const byBox = new Map(items.map((it) => [it.box, it]));
@@ -168,14 +166,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     const writes = [];
     todo.forEach((it) => {
       const rect = it.box.getBoundingClientRect();
-      let value;
-      if (it.svc) {
-        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.65)));
-        value = `scale(${0.5 + 0.5 * progress})`;
-      } else {
-        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-        value = `translateY(${rect.height * 0.1 * (0.5 - progress)}px)`;
-      }
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.65)));
+      const value = `scale(${0.5 + 0.5 * progress})`;
       writes.push([it.img, value]);
     });
     writes.forEach(([img, value]) => { img.style.transform = value; });
