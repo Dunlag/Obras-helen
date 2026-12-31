@@ -48,7 +48,7 @@ git config --global user.email "tu@correo"
 | «el repo tiene cambios sin commit» | Haz commit o descarta los cambios (`git status`). |
 | «el repo no está en la rama main» | `git switch main` |
 | «formato no admitido» | Las fotos HEIC de iPhone no valen: expórtalas a JPG. |
-| Error de `agy` | Comprueba que Antigravity tiene la sesión iniciada (`agy login`). |
+| «fallaron los dos agentes» | El script prueba `agy` (Antigravity) y, si falla o no tiene cuota, usa `claude` de reserva. Hace falta que al menos uno funcione: `agy login` o `claude` con la sesión iniciada. El aviso da el motivo de cada uno. |
 | Error al subir | Revisa la conexión y `gh auth status`. Se reintenta en la siguiente ejecución. |
 
 La foto no se pierde: se queda en la carpeta hasta que la obra está subida, y después pasa a `~/Projects/Obras-helen/Obras-nuevas/publicadas/`.
@@ -69,7 +69,7 @@ systemctl --user enable --now publicar-obras.timer     # reanudar
 
 Para cambiar día u hora, edita `OnCalendar` en `~/.config/systemd/user/publicar-obras.timer` y ejecuta `systemctl --user daemon-reload`.
 
-En otro PC: clona el repo en `~/Projects/Obras-helen`, instala ImageMagick y Antigravity, y:
+En otro PC: clona el repo en `~/Projects/Obras-helen`, instala ImageMagick, Antigravity y Claude Code (reserva; si `claude` no está en el PATH de systemd, define `CLAUDE_BIN`), y:
 
 ```sh
 mkdir -p ~/.config/systemd/user

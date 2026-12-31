@@ -53,20 +53,57 @@ def validate(data):
     return clean
 
 
+AGY_FALLO = []  # memoria del proceso: si agy falla una vez, no se vuelve a probar en esta ejecución
+
+
+def find_claude():
+    """CLAUDE_BIN, el PATH (systemd --user tiene otro que la terminal) o la ruta de Omarchy."""
+    backup = Path.home() / ".local/state/omarchy/agent-accounts/bin/claude"
+    return (os.environ.get("CLAUDE_BIN") or shutil.which("claude")
+            or (str(backup) if os.access(backup, os.X_OK) else None))
+
+
+def run_agy(prompt, schema, folder):
+    out = run("agy", "-p", prompt, "--sandbox", "--output-format", "json",
+              "--json-schema", json.dumps(schema), cwd=folder, timeout=600)
+    result = json.loads(out)
+    if result.get("status") != "SUCCESS":
+        raise RuntimeError(f"agy: {out[-400:]}")
+    return result["structured_output"]
+
+
+def run_claude(prompt, schema, folder):
+    """Reserva. La foto y las notas no son de fiar: solo puede leer (sin terminal, edición, red, MCP ni skills)."""
+    claude = find_claude()
+    if not claude:
+        raise FileNotFoundError("claude no está instalado")
+    out = run(claude, "-p", prompt, "--safe-mode", "--tools", "Read", "--allowedTools", "Read",
+              "--permission-mode", "dontAsk", "--strict-mcp-config", "--no-session-persistence",
+              "--output-format", "json", "--json-schema", json.dumps(schema), cwd=folder, timeout=600)
+    result = json.loads(out)
+    if result.get("is_error"):
+        raise RuntimeError(f"claude: {out[-400:]}")
+    return result["structured_output"]
+
+
 def ask_agent(image, notes):
-    """Único punto que depende del agente: cambiarlo aquí para usar otro."""
+    """Único punto que depende del agente. Devuelve (ficha, qué agente la escribió). agy primero; claude de reserva."""
     guide = SKILL.read_text().split("## Guía de estilo", 1)[1]
     schema = {"type": "object", "required": list(LIMITS),
               "properties": {k: {"type": "string", "maxLength": n} for k, n in LIMITS.items()}}
     prompt = (f"Mira la imagen ./{image.name}: es una obra de arte que se va a publicar en la web de la artista. "
               f"Escribe su ficha en español e inglés.\n{guide}\n"
               f"Notas de la autora: {notes or '(ninguna)'}")
-    out = run("agy", "-p", prompt, "--sandbox", "--output-format", "json",
-              "--json-schema", json.dumps(schema), cwd=image.parent, timeout=600)
-    result = json.loads(out)
-    if result.get("status") != "SUCCESS":
-        raise RuntimeError(f"agy: {out[-400:]}")
-    return result["structured_output"]
+    for name, runner in (("agy", run_agy), ("claude", run_claude)):
+        if name == "agy" and AGY_FALLO:
+            continue
+        try:
+            return validate(runner(prompt, schema, image.parent)), name
+        except Exception as e:
+            reason = f"{type(e).__name__}: {e}"[:300]
+            if name == "agy":
+                AGY_FALLO.append(reason)
+    raise RuntimeError(f"fallaron los dos agentes. agy: {AGY_FALLO[0]} | claude: {reason}")
 
 
 def add_card(page, text, stem, size, small_width):
@@ -130,17 +167,21 @@ def publish(photo, text_file, dry):
         small_width = convert(photo, images[1], 1000)[0]
         if text_file:
             text = json.loads(Path(text_file).read_text())
+            agent = None
         else:
             notes = photo.with_suffix(".txt")
             with tempfile.TemporaryDirectory() as tmp:
                 copy = Path(tmp) / "obra.webp"
                 shutil.copy(images[1], copy)
-                text = ask_agent(copy, notes.read_text().strip() if notes.exists() else "")
+                text, agent = ask_agent(copy, notes.read_text().strip() if notes.exists() else "")
         text = validate(text)
+        info = ""
+        if agent:
+            info = f" [ficha de {agent}" + (f"; agy falló: {AGY_FALLO[0]}" if agent == "claude" else "") + "]"
         index.write_text(add_card(page, text, stem, size, small_width))
         if dry:
             print("Sin publicar. Cambiados: index.html", *images)
-            return text["titulo_es"]
+            return text["titulo_es"] + info
         paths = ["index.html", *(str(i.relative_to(REPO)) for i in images)]
         git("add", "--", *paths)
         git("commit", "-m", f"Nueva obra: {text['titulo_es']}", "--", *paths)
@@ -156,7 +197,7 @@ def publish(photo, text_file, dry):
     # Si el push falla, la foto se queda; la siguiente ejecución sube el commit y la archiva.
     git("push")
     archive(photo, digest)
-    return text["titulo_es"]
+    return text["titulo_es"] + info
 
 
 def sync():
@@ -182,6 +223,35 @@ def sync():
     return [line.split(": ", 1)[1] for line in pending.splitlines() if line.startswith("Nueva obra: ")]
 
 
+def test_fallback():
+    """Reserva con agentes falsos: no llama a ningún agente real."""
+    global run_agy, run_claude
+    real = run_agy, run_claude
+    good = {k: "ok" for k in LIMITS}
+
+    def fails(*a):
+        raise RuntimeError("sin cuota")
+    try:
+        for agy, claude, want in ((lambda *a: good, fails, "agy"), (fails, lambda *a: good, "claude"),
+                                  (lambda *a: {"titulo_es": "x"}, lambda *a: good, "claude")):  # ficha inválida de agy
+            AGY_FALLO.clear()
+            run_agy, run_claude = agy, claude
+            text, who = ask_agent(Path("/tmp/obra.webp"), "")
+            assert who == want and text["alt"] == "ok", who
+        assert AGY_FALLO  # tras fallar, agy no se vuelve a probar
+        run_agy = lambda *a: 1 / 0
+        assert ask_agent(Path("/tmp/obra.webp"), "")[1] == "claude"
+        run_claude = fails
+        try:
+            ask_agent(Path("/tmp/obra.webp"), "")
+            raise AssertionError("debía fallar")
+        except RuntimeError as e:
+            assert "agy:" in str(e) and "claude: RuntimeError: sin cuota" in str(e)
+    finally:
+        run_agy, run_claude = real
+        AGY_FALLO.clear()
+
+
 def self_test():
     text = validate({k: 'a "<b>' for k in LIMITS})
     page = f'<div class="work" style="">\n{MARKER}\n'
@@ -195,6 +265,7 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError(f"aceptado: {bad}")
+    test_fallback()
     assert (REPO / "index.html").read_text().count(MARKER) == 1
     assert "## Guía de estilo" in SKILL.read_text()
     print("OK")
