@@ -23,6 +23,6 @@ Abre http://localhost:8080
 
 ## Publicar obras
 
-Deja la foto en `~/Obras-nuevas/`: se publica sola cada lunes. Todo el detalle está en [INSTRUCCIONES.md](INSTRUCCIONES.md).
+Deja la foto en `~/Projects/Obras-helen/Obras-nuevas/`: se publica sola cada lunes. Todo el detalle está en [INSTRUCCIONES.md](INSTRUCCIONES.md).
 
 Las imágenes de las cinco primeras obras tienen sus originales fuera del repo; el script genera las nuevas con `magick`.

@@ -1,16 +1,16 @@
 ---
 name: publicar-obra
-description: Publica obras nuevas en la web de Elena Espinosa (repo Obras-helen) a partir de fotos de ~/Obras-nuevas, escribiendo título y descripción en español e inglés. Usar cuando pidan publicar, subir o añadir una obra, cuadro, dibujo o macetero a la web.
+description: Publica obras nuevas en la web de Elena Espinosa (repo Obras-helen) a partir de fotos de ~/Projects/Obras-helen/Obras-nuevas, escribiendo título y descripción en español e inglés. Usar cuando pidan publicar, subir o añadir una obra, cuadro, dibujo o macetero a la web.
 ---
 
 # Publicar una obra
 
-Repo: `~/Projects/Obras-helen`. Las fotos nuevas están en `~/Obras-nuevas/`. Publicar es subir a `main`: queda público en el momento.
+Repo: `~/Projects/Obras-helen`. Las fotos nuevas están en `~/Projects/Obras-helen/Obras-nuevas/`. Publicar es subir a `main`: queda público en el momento.
 
 No edites `index.html` a mano. Mira la foto (y `foto.txt` si existe, con las notas de la autora), escribe un JSON **fuera del repo** siguiendo la guía de abajo y ejecuta:
 
 ```sh
-python3 ~/Projects/Obras-helen/scripts/publicar.py --texto /tmp/obra.json ~/Obras-nuevas/foto.jpg
+python3 ~/Projects/Obras-helen/scripts/publicar.py --texto /tmp/obra.json ~/Projects/Obras-helen/Obras-nuevas/foto.jpg
 ```
 
 Con `--sin-publicar` delante no sube nada y deja los cambios para revisarlos en local.

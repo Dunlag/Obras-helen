@@ -4,3 +4,6 @@ dist/
 copia-de-p-gina-agentura/project/uploads/
 *.log
 __pycache__/
+
+# Fotos originales por publicar (EXIF/GPS, .txt, publicadas/): nunca al repo
+/Obras-nuevas/

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Publica en la web las fotos nuevas de ~/Obras-nuevas. El agente solo escribe texto."""
+"""Publica en la web las fotos nuevas de Obras-nuevas/ (dentro del repo). El agente solo escribe texto."""
 import argparse, fcntl, hashlib, html, json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-FOLDER = Path(os.environ.get("OBRAS_DIR", Path.home() / "Obras-nuevas"))
+FOLDER = Path(os.environ.get("OBRAS_DIR", REPO / "Obras-nuevas"))
 SKILL = REPO / "skills/publicar-obra/SKILL.md"
 MARKER = "    <!-- fin-obras -->"
 LIMITS = {"titulo_es": 40, "titulo_en": 40, "tecnica_es": 50, "tecnica_en": 50,

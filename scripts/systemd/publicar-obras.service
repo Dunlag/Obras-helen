@@ -1,5 +1,5 @@
 [Unit]
-Description=Publica las obras nuevas de ~/Obras-nuevas
+Description=Publica las obras nuevas de ~/Projects/Obras-helen/Obras-nuevas
 
 [Service]
 Type=oneshot

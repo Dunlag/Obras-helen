@@ -4,7 +4,7 @@ Web: https://dunlag.github.io/Obras-helen/
 
 ## Publicar una obra
 
-1. Copia la foto (JPG, PNG o WebP) en `~/Obras-nuevas/`.
+1. Copia la foto (JPG, PNG o WebP) en `~/Projects/Obras-helen/Obras-nuevas/`.
 2. Si quieres, crea al lado un `.txt` con el mismo nombre (`jarron.jpg` → `jarron.txt`) y escribe lo que sepas: título que prefieres, materiales, idea de la obra.
 3. Nada más. Los lunes a las 10:00 (o al encender el PC, si estaba apagado) se publica sola y sale una notificación.
 4. Abre la web y revisa. Puede tardar un par de minutos en actualizarse.
@@ -51,7 +51,7 @@ git config --global user.email "tu@correo"
 | Error de `agy` | Comprueba que Antigravity tiene la sesión iniciada (`agy login`). |
 | Error al subir | Revisa la conexión y `gh auth status`. Se reintenta en la siguiente ejecución. |
 
-La foto no se pierde: se queda en la carpeta hasta que la obra está subida, y después pasa a `~/Obras-nuevas/publicadas/`.
+La foto no se pierde: se queda en la carpeta hasta que la obra está subida, y después pasa a `~/Projects/Obras-helen/Obras-nuevas/publicadas/`.
 
 Registro de lo ocurrido: `journalctl --user -u publicar-obras`
 
