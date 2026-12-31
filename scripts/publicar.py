@@ -100,7 +100,7 @@ def ask_agent(image, notes):
         try:
             return validate(runner(prompt, schema, image.parent)), name
         except Exception as e:
-            reason = f"{type(e).__name__}: {e}"[:300]
+            reason = " ".join(f"{type(e).__name__}: {e}".split())[:200]
             if name == "agy":
                 AGY_FALLO.append(reason)
     raise RuntimeError(f"fallaron los dos agentes. agy: {AGY_FALLO[0]} | claude: {reason}")
