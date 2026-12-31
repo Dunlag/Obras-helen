@@ -195,7 +195,7 @@ body.lang-en .en { display: inline }
 
 .work-link {
   cursor: zoom-in; position: relative; z-index: 1;
-  width: min(100%, calc(100 * var(--vh) * var(--ratio))); aspect-ratio: var(--ratio);
+  width: min(100%, calc(80 * var(--vh) * var(--ratio))); aspect-ratio: var(--ratio);
   overflow: hidden; display: block;
   border: none; padding: 0; margin: 0; background: none; text-align: left;
 }
